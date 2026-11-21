@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import SiteFooter from '@/components/SiteFooter';
 import { designGradeCount, groupCounts, skills, tierCounts } from '@/lib/skills';
 
 
@@ -46,6 +47,8 @@ export default function Home() {
           <Link className="cta-btn" href="/marketplace/">Open the marketplace</Link>
         </section>
       </main>
+
+      <SiteFooter />
     </>
   );
 }

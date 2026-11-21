@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import MarketplaceBrowser from '@/components/MarketplaceBrowser';
+import SiteFooter from '@/components/SiteFooter';
 import { GROUPS, groupCounts, skills, staffPicks, type Skill } from '@/lib/skills';
 
 function PickCard({ s }: { s: Skill }) {
@@ -68,9 +69,7 @@ export default function Marketplace() {
         </section>
       </main>
 
-      <footer className="market-foot">
-        <p>Grades are design grades, not validated against a model.</p>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

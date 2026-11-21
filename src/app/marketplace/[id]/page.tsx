@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import SiteFooter from '@/components/SiteFooter';
 import { GRADE_ORDER, groupName, groupOf, skills } from '@/lib/skills';
 
 export function generateStaticParams() {
@@ -56,6 +57,7 @@ export default async function SkillDetail({ params }: { params: Promise<{ id: st
         title={`${skill.goal} (${skill.id})`}
         src={`${base}/atlas.html?skill=${encodeURIComponent(skill.id)}&embed=1`}
       />
+      <SiteFooter />
     </>
   );
 }

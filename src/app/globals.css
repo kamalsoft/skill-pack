@@ -200,3 +200,11 @@ html { scroll-behavior: smooth; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .m-card:hover, .group-tile:hover, .card:hover { transform: none; }
 }
+
+/* Footer: name, tagline and usage disclaimer */
+.site-foot { margin-top: 40px; border-top: 1px solid var(--line); background: var(--surface); padding: 22px 20px 26px; }
+.foot-brand { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 14px; text-align: center; }
+.foot-brand b { font-size: 16px; }
+.foot-brand span { color: var(--muted); font-size: 14px; }
+.disclaimer { max-width: 760px; margin: 12px auto 0; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.disclaimer b { color: var(--ink); }
