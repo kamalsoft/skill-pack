@@ -278,3 +278,6 @@ table.plain th { color: var(--muted); font-size: 12.5px; text-transform: upperca
 :root[data-theme="dark"] .logo-dark { display: block; }
 .theme-btn { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; margin-left: 4px; }
 .theme-btn:hover { background: var(--chip); }
+.steps { margin: 0 0 16px; padding-left: 22px; display: grid; gap: 8px; line-height: 1.55; }
+.sub { font-size: 16px; margin: 22px 0 8px; }
+table.plain .total-row td { font-weight: 600; border-bottom: 0; }
