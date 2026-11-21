@@ -153,3 +153,50 @@ footer { border-top: 1px solid var(--line); padding: 20px; text-align: center; c
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .gchip { justify-self: start; align-self: flex-start; }
 .market-hero .lede { margin: 12px 0 0; max-width: 60ch; }
+
+/* Motion and scrolling. Every animation is switched off below for people who ask for reduced motion. */
+html { scroll-behavior: smooth; }
+
+@keyframes rise-y { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.grid-row.rise { animation: rise-y 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.v-line.rise > span { animation: fade-in 0.28s ease both; }
+.detail-head, .embed-frame { animation: fade-in 0.35s ease both; }
+
+.scroll-panel .m-card { height: 220px; overflow: hidden; }
+.m-card, .group-tile, .card, .skill-card { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.m-card:hover, .group-tile:hover, .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 8%, transparent); }
+.chip, .save, .seg button, .more, .filters select { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+
+/* Virtual list: one scrolling panel; only the rows on screen are rendered. */
+.scroll-panel {
+  height: min(72vh, 760px); overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  scroll-behavior: smooth;
+}
+.scroll-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.v-inner { position: relative; width: 100%; }
+.v-row { position: absolute; top: 0; left: 0; width: 100%; box-sizing: border-box; }
+.v-row > .grid-row { height: 100%; padding: 6px 10px; box-sizing: border-box; }
+.v-head, .v-line {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.3fr) 104px 64px 64px 80px 96px;
+  gap: 10px; align-items: center; font-size: 14px;
+}
+.v-head {
+  position: sticky; top: 0; z-index: 2; padding: 10px 20px; background: var(--surface);
+  border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.v-line { height: 100%; padding: 0 20px; border-bottom: 1px solid var(--line); overflow: hidden; }
+.v-line:hover { background: var(--surface); }
+.v-skill { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.v-skill a { color: var(--ink); text-decoration: none; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v-skill a:hover { color: var(--accent); }
+.v-head + .v-inner { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-panel { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .m-card:hover, .group-tile:hover, .card:hover { transform: none; }
+}
