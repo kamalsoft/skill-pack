@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import MarketplaceBrowser from '@/components/MarketplaceBrowser';
-import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { GROUPS, groupCounts, skills, staffPicks, type Skill } from '@/lib/skills';
 
@@ -19,7 +18,6 @@ export default function Marketplace() {
 
   return (
     <>
-      <SiteHeader />
 
       <main className="market">
         <section className="market-hero">

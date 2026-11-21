@@ -1,5 +1,4 @@
 import SiteFooter from '@/components/SiteFooter';
-import SiteHeader from '@/components/SiteHeader';
 
 const QUESTIONS: { q: string; a: string }[] = [
   {
@@ -35,7 +34,6 @@ const CAUTIONS = [
 export default function Faq() {
   return (
     <>
-      <SiteHeader />
       <main className="page">
         <p className="eyebrow">FAQ</p>
         <h1>Questions</h1>

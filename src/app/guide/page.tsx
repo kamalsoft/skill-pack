@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import SiteFooter from '@/components/SiteFooter';
-import SiteHeader from '@/components/SiteHeader';
 
 const GOALS: { question: string; ids: string[] }[] = [
   { question: 'Is this safe? Is this change correct?', ids: ['rlm-security-audit', 'rlm-threat-model', 'rlm-code-review'] },
@@ -14,7 +13,6 @@ const GOALS: { question: string; ids: string[] }[] = [
 export default function Guide() {
   return (
     <>
-      <SiteHeader />
       <main className="page">
         <p className="eyebrow">Guide</p>
         <h1>Which skill do I need?</h1>

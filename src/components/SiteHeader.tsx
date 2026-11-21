@@ -13,6 +13,7 @@ const LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: '/marketplace/', label: 'Marketplace', icon: 'marketplace' },
   { href: '/guide/', label: 'Guide', icon: 'guide' },
   { href: '/grades/', label: 'Grades', icon: 'grades' },
+  { href: '/', label: 'Home', icon: 'home' },
   { href: '/diagrams/', label: 'Diagrams', icon: 'diagrams' },
   { href: '/install/', label: 'Install', icon: 'install' },
   { href: '/faq/', label: 'FAQ', icon: 'faq' },
@@ -73,10 +74,17 @@ export default function SiteHeader() {
       </header>
       <nav className="dock" aria-label="Sections">
         {LINKS.map((l) => {
-          const current = path === l.href || (l.href !== '/' && path.startsWith(l.href.replace(/\/$/, '')));
+          const current = l.href === '/' ? path === '/' : path === l.href || path.startsWith(l.href.replace(/\/$/, ''));
           return (
-            <Link key={l.href} href={l.href} data-label={l.label} aria-label={l.label} aria-current={current ? 'page' : undefined}>
-              <Icon name={l.icon} />
+            <Link
+              key={l.href}
+              href={l.href}
+              data-label={l.label}
+              aria-label={l.label}
+              aria-current={current ? 'page' : undefined}
+              className={l.icon === 'home' ? 'dock-home' : undefined}
+            >
+              <Icon name={l.icon} size={l.icon === 'home' ? 30 : 22} />
             </Link>
           );
         })}

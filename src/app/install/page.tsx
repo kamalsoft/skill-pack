@@ -1,6 +1,5 @@
 import CopyButton from '@/components/CopyButton';
 import SiteFooter from '@/components/SiteFooter';
-import SiteHeader from '@/components/SiteHeader';
 
 const INSTALL_CMD = 'code --install-extension skill-pack-2.1.0.vsix';
 const UPDATE_CMD = 'code --install-extension skill-pack-2.1.0.vsix --force';
@@ -25,7 +24,6 @@ const COMMANDS = [
 export default function Install() {
   return (
     <>
-      <SiteHeader />
       <main className="page">
         <p className="eyebrow">Install</p>
         <h1>How to install</h1>

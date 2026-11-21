@@ -282,8 +282,18 @@ table.plain th { color: var(--muted); font-size: 12.5px; text-transform: upperca
 .sub { font-size: 16px; margin: 22px 0 8px; }
 table.plain .total-row td { font-weight: 600; border-bottom: 0; }
 
-/* Dock: the section icons, floating on one edge of every page. It magnifies under the pointer, like the macOS Dock.
-   The position is set on the root element (data-dock); the spacing between icons is the same in every position. */
+/* Layout: the header and the dock sit beside the page content. Top and bottom docks float over it; side docks take their own column. */
+.app { display: block; }
+.content { min-width: 0; }
+html[data-dock="left"] .app, html[data-dock="right"] .app {
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+}
+html[data-dock="left"] .app { grid-template-columns: 100px minmax(0, 1fr); grid-template-areas: "header header" "dock content"; }
+html[data-dock="right"] .app { grid-template-columns: minmax(0, 1fr) 100px; grid-template-areas: "header header" "content dock"; }
+html[data-dock="left"] .app > .topbar, html[data-dock="right"] .app > .topbar { grid-area: header; }
+html[data-dock="left"] .app > .content, html[data-dock="right"] .app > .content { grid-area: content; }
+
+/* Dock: the section icons. The same gap between icons in every position. */
 .dock {
   position: fixed; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
   background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: 18px;
@@ -296,7 +306,9 @@ table.plain .total-row td { font-weight: 600; border-bottom: 0; }
   border-radius: 14px; color: var(--muted); background: var(--surface-2); text-decoration: none;
   transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease;
 }
+.dock a.dock-home { width: 60px; height: 60px; border-radius: 18px; color: var(--accent-ink); background: var(--accent); }
 .dock a:hover, .dock a:focus-visible, .dock a:active { color: var(--ink); background: var(--chip); transform: translateY(-8px) scale(1.25); }
+.dock a.dock-home:hover, .dock a.dock-home:focus-visible, .dock a.dock-home:active { color: var(--accent-ink); background: var(--accent); }
 .dock a:hover + a, .dock a:focus-visible + a, .dock a:active + a { transform: translateY(-3px) scale(1.1); }
 .dock a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
 .dock a::after {
@@ -308,41 +320,47 @@ table.plain .total-row td { font-weight: 600; border-bottom: 0; }
 .dock a:hover::after, .dock a:focus-visible::after, .dock a:active::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 .dock a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Top edge: below the header. */
+/* Top edge: floats under the logo row; the header grows to hold it. */
 html[data-dock="top"] .dock { top: 70px; bottom: auto; }
-/* The header grows to hold the dock below the logo row, so the page content is not covered. */
 html[data-dock="top"] .topbar { min-height: 124px; align-items: flex-start; }
 html[data-dock="top"] .dock a::after { bottom: auto; top: calc(100% + 12px); transform: translateX(-50%) translateY(-4px); }
 html[data-dock="top"] .dock a:hover::after, html[data-dock="top"] .dock a:focus-visible::after, html[data-dock="top"] .dock a:active::after { transform: translateX(-50%) translateY(0); }
 
-/* Left and right edges: a column, vertically centred, with labels to the side. */
-html[data-dock="left"] .dock, html[data-dock="right"] .dock { flex-direction: column; top: 50%; bottom: auto; left: auto; transform: translateY(-50%); }
-html[data-dock="left"] .dock { left: 12px; }
-html[data-dock="right"] .dock { right: 12px; }
+/* Side docks: a column in the grid, beside the content, with labels to the side. */
+html[data-dock="left"] .dock, html[data-dock="right"] .dock {
+  position: sticky; top: 76px; align-self: start; grid-area: dock;
+  left: auto; right: auto; bottom: auto; transform: none;
+  flex-direction: column; margin: 16px 12px;
+}
+html[data-dock="left"] body, html[data-dock="right"] body { padding-bottom: 0; }
 html[data-dock="left"] .dock a:hover, html[data-dock="left"] .dock a:focus-visible, html[data-dock="left"] .dock a:active { transform: translateX(8px) scale(1.25); }
 html[data-dock="right"] .dock a:hover, html[data-dock="right"] .dock a:focus-visible, html[data-dock="right"] .dock a:active { transform: translateX(-8px) scale(1.25); }
-html[data-dock="left"] .dock a:hover + a, html[data-dock="left"] .dock a:focus-visible + a, html[data-dock="left"] .dock a:active + a,
-html[data-dock="right"] .dock a:hover + a, html[data-dock="right"] .dock a:focus-visible + a, html[data-dock="right"] .dock a:active + a { transform: translateX(3px) scale(1.1); }
+html[data-dock="left"] .dock a:hover + a, html[data-dock="left"] .dock a:focus-visible + a, html[data-dock="left"] .dock a:active + a { transform: translateX(3px) scale(1.1); }
 html[data-dock="right"] .dock a:hover + a, html[data-dock="right"] .dock a:focus-visible + a, html[data-dock="right"] .dock a:active + a { transform: translateX(-3px) scale(1.1); }
 html[data-dock="left"] .dock a::after { bottom: auto; left: calc(100% + 12px); top: 50%; transform: translateY(-50%) translateX(-4px); }
 html[data-dock="right"] .dock a::after { bottom: auto; left: auto; right: calc(100% + 12px); top: 50%; transform: translateY(-50%) translateX(4px); }
 html[data-dock="left"] .dock a:hover::after, html[data-dock="left"] .dock a:focus-visible::after, html[data-dock="left"] .dock a:active::after,
 html[data-dock="right"] .dock a:hover::after, html[data-dock="right"] .dock a:focus-visible::after, html[data-dock="right"] .dock a:active::after { transform: translateY(-50%) translateX(0); }
 
-/* Keep the page content clear of the dock. */
-html[data-dock="bottom"] body { padding-bottom: 96px; }
-/* Side docks sit beside the page; the header keeps the full width. */
-html[data-dock="left"] .topbar { margin-left: -84px; padding-left: 104px; }
-html[data-dock="right"] .topbar { margin-right: -84px; padding-right: 104px; }
-html[data-dock="left"] body { padding-left: 84px; }
-html[data-dock="right"] body { padding-right: 84px; }
+/* Bottom (the default) keeps the page clear of the dock. */
+body { padding-bottom: 96px; }
 
 .top-tools { display: flex; align-items: center; gap: 8px; }
 .dock-pick select { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
 .topbar { justify-content: space-between; }
-
-@media (max-width: 720px) {
-  .dock { gap: 6px; padding: 6px 8px; }
-  .dock a { width: 44px; height: 44px; }
-}
 .theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border-radius: 10px; }
+
+/* Phones: the dock is fixed at the bottom, and the position picker is hidden. */
+@media (max-width: 720px) {
+  html[data-dock] .app { display: block !important; }
+  html[data-dock] .dock {
+    position: fixed !important; left: 50% !important; right: auto !important; top: auto !important; bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    transform: translateX(-50%) !important; flex-direction: row !important; margin: 0 !important; grid-area: auto !important; align-self: auto !important;
+  }
+  html[data-dock] .topbar { min-height: 0 !important; align-items: center !important; }
+  html[data-dock] body { padding-bottom: 96px !important; padding-left: 0 !important; padding-right: 0 !important; padding-top: 0 !important; }
+  .dock { gap: 3px; padding: 5px 6px; }
+  .dock a { width: 40px; height: 40px; border-radius: 12px; }
+  .dock a.dock-home { width: 46px; height: 46px; border-radius: 14px; }
+  .dock-pick { display: none; }
+}

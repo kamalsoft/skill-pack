@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 /** Outline icons for the header, drawn on a 24 by 24 grid and coloured by the text colour. */
 const PATHS: Record<string, ReactNode> = {
+  home: (<><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></>),
   marketplace: (<><path d="M6 7h12l-1 13H7L6 7z" /><path d="M9 7V5a3 3 0 0 1 6 0v2" /></>),
   guide: (<><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z" /></>),
   grades: (<><path d="M4 20V11M10 20V5M16 20v-8M3 20h18" /></>),
@@ -15,9 +16,9 @@ const PATHS: Record<string, ReactNode> = {
 
 export type IconName = keyof typeof PATHS;
 
-export default function Icon({ name }: { name: IconName }) {
+export default function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       {PATHS[name]}
     </svg>
   );

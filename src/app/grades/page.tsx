@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import SiteFooter from '@/components/SiteFooter';
-import SiteHeader from '@/components/SiteHeader';
 import { groupCounts, groupOf, skills, tierCounts } from '@/lib/skills';
 
 const CRITERIA = [
@@ -53,7 +52,6 @@ export default function Grades() {
 
   return (
     <>
-      <SiteHeader />
       <main className="page">
         <p className="eyebrow">Grades and tiers</p>
         <h1>How the skills are graded</h1>

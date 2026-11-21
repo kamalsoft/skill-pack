@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { designGradeCount, groupCounts, skills, tierCounts } from '@/lib/skills';
 
@@ -12,7 +11,6 @@ export default function Home() {
 
   return (
     <>
-      <SiteHeader />
 
       <main>
         <section className="hero">

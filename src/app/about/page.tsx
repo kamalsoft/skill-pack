@@ -1,10 +1,8 @@
 import SiteFooter from '@/components/SiteFooter';
-import SiteHeader from '@/components/SiteHeader';
 
 export default function About() {
   return (
     <>
-      <SiteHeader />
       <main className="page">
         <p className="eyebrow">About</p>
         <h1>About the author</h1>

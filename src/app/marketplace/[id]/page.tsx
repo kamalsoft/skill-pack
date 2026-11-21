@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import SiteHeader from '@/components/SiteHeader';
 import { notFound } from 'next/navigation';
 import SiteFooter from '@/components/SiteFooter';
 import { GRADE_ORDER, groupName, groupOf, skills } from '@/lib/skills';
@@ -19,7 +18,6 @@ export default async function SkillDetail({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <SiteHeader />
 
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/marketplace/">Marketplace</Link>

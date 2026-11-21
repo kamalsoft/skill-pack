@@ -1,6 +1,5 @@
 import LayoutArt from '@/components/LayoutArt';
 import SiteFooter from '@/components/SiteFooter';
-import SiteHeader from '@/components/SiteHeader';
 
 const LAYOUTS: { name: string; text: string }[] = [
   { name: 'row', text: 'The items sit in a line, one per entry.' },
@@ -21,7 +20,6 @@ const LAYOUTS: { name: string; text: string }[] = [
 export default function Diagrams() {
   return (
     <>
-      <SiteHeader />
       <main className="page">
         <p className="eyebrow">Diagrams</p>
         <h1>Thirteen ways a step is drawn</h1>
