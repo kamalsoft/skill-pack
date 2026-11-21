@@ -350,28 +350,21 @@ body { padding-bottom: 96px; }
 .topbar { justify-content: space-between; }
 .theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border-radius: 10px; }
 
-/* Phones: the dock is fixed at the bottom, and the position picker is hidden. */
+/* Phones: the dock is fixed to the bottom edge across the full width, and its icons share that width evenly. */
 @media (max-width: 720px) {
   html[data-dock] .app { display: block !important; }
   html[data-dock] .dock {
-    position: fixed !important; left: 50% !important; right: auto !important; top: auto !important; bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
-    transform: translateX(-50%) !important; flex-direction: row !important; margin: 0 !important; grid-area: auto !important; align-self: auto !important;
+    position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important;
+    width: auto !important; transform: none !important; flex-direction: row !important; margin: 0 !important;
+    grid-area: auto !important; align-self: auto !important; justify-content: space-between; gap: 4px;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); border-radius: 18px 18px 0 0;
   }
   html[data-dock] .topbar { min-height: 0 !important; align-items: center !important; }
   html[data-dock] body { padding-bottom: 96px !important; padding-left: 0 !important; padding-right: 0 !important; padding-top: 0 !important; }
-  .dock { gap: 3px; padding: 5px 6px; }
-  .dock a { width: 40px; height: 40px; border-radius: 12px; }
-  .dock a.dock-home { width: 46px; height: 46px; border-radius: 14px; }
+  .dock a { flex: 1 1 0; max-width: 46px; width: auto; height: 42px; }
+  .dock a.dock-home { flex: 1.2 1 0; max-width: 54px; height: 50px; }
   .dock-pick { display: none; }
 }
-
-/* The view switch sits on the same line as the result count, directly above the list. */
-.list-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 10px; }
-.list-bar .count-note { margin: 0; }
-.view-icons { display: inline-flex; gap: 4px; background: var(--chip); border-radius: 10px; padding: 3px; }
-.view-icons button { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 30px; border: 0; background: transparent; color: var(--muted); border-radius: 8px; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
-.view-icons button:hover { color: var(--ink); }
-.view-icons button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 12%, transparent); }
 
 /* Install page: the download link and the walkthrough GIF. */
 a.download { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
@@ -379,3 +372,13 @@ a.download:hover { filter: brightness(1.08); }
 .demo { margin: 20px 0 0; }
 .demo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .demo figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+/* Phones: the table keeps Skill, Tier, Grade and Save. Long card titles stop at three lines, so the stats stay inside the card. */
+.scroll-panel .m-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 720px) {
+  .v-head, .v-line { grid-template-columns: minmax(0, 1fr) 84px 52px 84px; gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .v-head > :nth-child(2), .v-head > :nth-child(5), .v-head > :nth-child(6),
+  .v-line > :nth-child(2), .v-line > :nth-child(5), .v-line > :nth-child(6) { display: none; }
+  .v-skill a { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .v-skill .m-id { display: none; }
+}
