@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { designGradeCount, groupCounts, skills, tierCounts } from '@/lib/skills';
 
@@ -11,15 +12,7 @@ export default function Home() {
 
   return (
     <>
-      <header className="topbar">
-        <span className="brand">
-          <span className="mark" aria-hidden="true" />
-          Skill Atlas
-        </span>
-        <nav className="tabs" aria-label="Main">
-          <Link href="/marketplace/">Marketplace</Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="hero">

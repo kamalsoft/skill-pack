@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import MarketplaceBrowser from '@/components/MarketplaceBrowser';
+import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { GROUPS, groupCounts, skills, staffPicks, type Skill } from '@/lib/skills';
 
@@ -18,17 +19,7 @@ export default function Marketplace() {
 
   return (
     <>
-      <header className="topbar">
-        <Link className="brand" href="/">
-          <span className="mark" aria-hidden="true" />
-          Skill Atlas
-        </Link>
-        <nav className="tabs" aria-label="Marketplace">
-          <a href="#browse" aria-current="page">Skills</a>
-          <a href="#groups">Groups</a>
-          <a href="#picks">Staff picks</a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main className="market">
         <section className="market-hero">
@@ -36,6 +27,12 @@ export default function Marketplace() {
           <h1>Every skill has a starting point. Find yours.</h1>
           <p className="lede">Browse the skills by group, tier and grade. Open a skill to see its steps, an example output and its folder.</p>
         </section>
+
+        <nav className="subtabs" aria-label="Marketplace sections">
+          <a href="#browse">Skills</a>
+          <a href="#groups">Groups</a>
+          <a href="#picks">Staff picks</a>
+        </nav>
 
         <section id="groups" className="market-section" aria-labelledby="groups-title">
           <h2 id="groups-title">Groups</h2>
