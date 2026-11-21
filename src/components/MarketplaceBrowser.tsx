@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Icon from '@/components/icons';
 import { GROUPS, groupName, groupOf, type Skill } from '@/lib/skills';
 
 const SAVED_KEY = 'skill-atlas-saved';
@@ -121,10 +122,6 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
           <span className="sr-only">Search skills</span>
           <input type="search" placeholder="Search by goal or name" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} />
         </label>
-        <div className="seg" role="group" aria-label="View">
-          <button type="button" aria-pressed={view === 'grid'} onClick={() => setView('grid')}>Cards</button>
-          <button type="button" aria-pressed={view === 'table'} onClick={() => setView('table')}>Table</button>
-        </div>
       </div>
 
       <div className="chips" role="group" aria-label="Group">
@@ -175,9 +172,19 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
         </label>
       </div>
 
-      <p className="count-note" aria-live="polite">
-        {list.length} skills
-      </p>
+      <div className="list-bar">
+        <p className="count-note" aria-live="polite">
+          {list.length} skills
+        </p>
+        <div className="view-icons" role="group" aria-label="View">
+          <button type="button" title="Cards" aria-label="Cards" aria-pressed={view === 'grid'} onClick={() => setView('grid')}>
+            <Icon name="grid" size={18} />
+          </button>
+          <button type="button" title="Table" aria-label="Table" aria-pressed={view === 'table'} onClick={() => setView('table')}>
+            <Icon name="table" size={18} />
+          </button>
+        </div>
+      </div>
 
       {list.length === 0 && <p className="none">No skill matches. Clear the search or a filter.</p>}
 

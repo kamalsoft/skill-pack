@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 
 /** Outline icons for the header, drawn on a 24 by 24 grid and coloured by the text colour. */
 const PATHS: Record<string, ReactNode> = {
+  grid: (<><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></>),
+  table: (<><path d="M4 6h16M4 12h16M4 18h16" /></>),
   home: (<><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></>),
   marketplace: (<><path d="M6 7h12l-1 13H7L6 7z" /><path d="M9 7V5a3 3 0 0 1 6 0v2" /></>),
   guide: (<><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z" /></>),
