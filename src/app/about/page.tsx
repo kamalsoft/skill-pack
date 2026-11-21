@@ -12,8 +12,6 @@ export default function About() {
 
         <section className="block">
           <ul className="link-list">
-            <li><a href="https://github.com/kamalsoft" rel="noopener noreferrer" target="_blank">GitHub profile: Kamalesh&apos;s other projects</a></li>
-            <li><a href="https://github.com/kamalsoft/skill-pack" rel="noopener noreferrer" target="_blank">Package repository: README, licence and the .vsix file</a></li>
             <li><a href="https://cloudcompass-five.vercel.app/" rel="noopener noreferrer" target="_blank">CloudCompass demo: a live demo of another project by Kamalesh</a></li>
           </ul>
         </section>
