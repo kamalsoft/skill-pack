@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 const LINKS = [
   { href: '/marketplace/', label: 'Marketplace' },
   { href: '/guide/', label: 'Guide' },
@@ -18,9 +20,11 @@ export default function SiteHeader() {
   const path = usePathname() ?? '/';
   return (
     <header className="topbar">
-      <Link className="brand" href="/">
-        <span className="mark" aria-hidden="true" />
-        Skill Atlas
+      <Link className="brand" href="/" aria-label="Home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcSet={`${BASE}/logo-dark.svg`} />
+          <img src={`${BASE}/logo.svg`} alt="RLM Agent Skills" height={32} className="logo" />
+        </picture>
       </Link>
       <nav className="tabs" aria-label="Main">
         {LINKS.map((l) => {
