@@ -320,9 +320,9 @@ html[data-dock="left"] .app > .content, html[data-dock="right"] .app > .content 
 .dock a:hover::after, .dock a:focus-visible::after, .dock a:active::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 .dock a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Top edge: floats under the logo row; the header grows to hold it. */
-html[data-dock="top"] .dock { top: 70px; bottom: auto; }
-html[data-dock="top"] .topbar { min-height: 124px; align-items: flex-start; }
+/* Top edge: floats over the top of the page, centred, without reserving any extra room. */
+html[data-dock="top"] .dock { top: 12px; bottom: auto; }
+html[data-dock="top"] body { padding-bottom: 0; }
 html[data-dock="top"] .dock a::after { bottom: auto; top: calc(100% + 12px); transform: translateX(-50%) translateY(-4px); }
 html[data-dock="top"] .dock a:hover::after, html[data-dock="top"] .dock a:focus-visible::after, html[data-dock="top"] .dock a:active::after { transform: translateX(-50%) translateY(0); }
 
