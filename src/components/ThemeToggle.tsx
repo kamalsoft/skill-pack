@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Icon from '@/components/icons';
 
 const KEY = 'skill-atlas-theme';
 type Mode = 'light' | 'dark';
@@ -32,8 +33,14 @@ export default function ThemeToggle() {
   }
 
   return (
-    <button type="button" className="theme-btn" onClick={toggle} aria-label={`Switch to ${mode === 'dark' ? 'light' : 'dark'} theme`}>
-      {mode === 'dark' ? 'Light' : 'Dark'}
+    <button
+      type="button"
+      className="theme-btn"
+      onClick={toggle}
+      title={`Switch to ${mode === 'dark' ? 'light' : 'dark'} theme`}
+      aria-label={`Switch to ${mode === 'dark' ? 'light' : 'dark'} theme`}
+    >
+      <Icon name={mode === 'dark' ? 'sun' : 'moon'} />
     </button>
   );
 }
