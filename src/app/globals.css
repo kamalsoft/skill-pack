@@ -282,22 +282,35 @@ table.plain th { color: var(--muted); font-size: 12.5px; text-transform: upperca
 .sub { font-size: 16px; margin: 22px 0 8px; }
 table.plain .total-row td { font-weight: 600; border-bottom: 0; }
 
-/* Header icons: the bottom bar is shown on phones only; the text links on wider screens. */
-.theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border-radius: 10px; }
-.topbar .bottomnav { display: none; }
+/* Dock: the section icons, floating at the bottom of every page. It magnifies under the pointer, like the macOS Dock. */
+.dock {
+  position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30;
+  display: flex; align-items: flex-end; gap: 6px; padding: 8px 10px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 12%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.dock a {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px;
+  border-radius: 14px; color: var(--muted); background: var(--surface-2); text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.dock a:hover, .dock a:focus-visible, .dock a:active { transform: translateY(-8px) scale(1.25); color: var(--ink); background: var(--chip); }
+.dock a:hover + a, .dock a:focus-visible + a, .dock a:active + a { transform: translateY(-3px) scale(1.1); }
+.dock a:has(+ a:hover) { transform: translateY(-3px) scale(1.1); }
+.dock a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.dock a::after {
+  content: attr(data-label); position: absolute; bottom: calc(100% + 12px); left: 50%;
+  transform: translateX(-50%) translateY(4px); white-space: nowrap; font-size: 12px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); padding: 3px 8px; border-radius: 8px;
+  opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.dock a:hover::after, .dock a:focus-visible::after, .dock a:active::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+.dock a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body { padding-bottom: 96px; }
 @media (max-width: 720px) {
   .topbar .tabs { display: none; }
-  .topbar .bottomnav {
-    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    justify-content: space-around; gap: 2px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
-    background: var(--surface); border-top: 1px solid var(--line);
-  }
-  .bottomnav a {
-    display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
-    border-radius: 12px; color: var(--muted); text-decoration: none;
-  }
-  .bottomnav a:hover, .bottomnav a:focus-visible { color: var(--ink); background: var(--chip); }
-  .bottomnav a[aria-current="page"] { color: var(--accent); background: var(--chip); }
-  body { padding-bottom: 72px; }
-  .topbar { padding: 10px 14px; }
+  .dock { gap: 4px; padding: 6px 8px; }
+  .dock a { width: 44px; height: 44px; }
 }
+.theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border-radius: 10px; }

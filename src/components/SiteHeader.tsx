@@ -21,6 +21,7 @@ const LINKS: { href: string; label: string; icon: IconName }[] = [
 export default function SiteHeader() {
   const path = usePathname() ?? '/';
   return (
+    <>
     <header className="topbar">
       <Link className="brand" href="/" aria-label="Home">
         <img src={`${BASE}/logo.svg`} alt="RLM Agent Skills" height={32} className="logo logo-light" />
@@ -37,16 +38,17 @@ export default function SiteHeader() {
         })}
       </nav>
       <ThemeToggle />
-      <nav className="bottomnav" aria-label="Sections">
-        {LINKS.map((l) => {
-          const current = path === l.href || (l.href !== '/' && path.startsWith(l.href.replace(/\/$/, '')));
-          return (
-            <Link key={l.href} href={l.href} title={l.label} aria-label={l.label} aria-current={current ? 'page' : undefined}>
-              <Icon name={l.icon} />
-            </Link>
-          );
-        })}
-      </nav>
     </header>
+    <nav className="dock" aria-label="Sections">
+      {LINKS.map((l) => {
+        const current = path === l.href || (l.href !== '/' && path.startsWith(l.href.replace(/\/$/, '')));
+        return (
+          <Link key={l.href} href={l.href} data-label={l.label} aria-label={l.label} aria-current={current ? 'page' : undefined}>
+            <Icon name={l.icon} />
+          </Link>
+        );
+      })}
+    </nav>
+    </>
   );
 }
