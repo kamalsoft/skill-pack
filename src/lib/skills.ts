@@ -10,7 +10,29 @@ export type Skill = {
   tier: Tier;
   grade: string | null;
   design: boolean;
+  score: string | null;
+  rank: number | null;
+  steps: number;
+  helperScripts: number;
+  notChecked: boolean;
+  walkthrough: boolean;
+  files: number;
 };
+
+/** Grade bands from best to worst, in the order the rubric lists them. */
+export const GRADE_ORDER = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'D'];
+
+/** The top skills of a group, by the registry rank. */
+export function staffPicks(group: string, count = 3): Skill[] {
+  return skills
+    .filter((s) => groupOf(s.family) === group && s.grade)
+    .sort((a, b) => (a.rank ?? 9999) - (b.rank ?? 9999))
+    .slice(0, count);
+}
+
+export function groupName(family: string): string {
+  return GROUPS.find((g) => g.families.includes(family))?.name ?? 'Other';
+}
 
 /** Families grouped as the atlas groups them. A family not listed here goes to "Other". */
 export const GROUPS: { id: string; name: string; families: string[] }[] = [

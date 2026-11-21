@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { designGradeCount, groupCounts, skills, tierCounts } from '@/lib/skills';
 
 
@@ -14,6 +15,9 @@ export default function Home() {
           <span className="mark" aria-hidden="true" />
           Skill Atlas
         </span>
+        <nav className="tabs" aria-label="Main">
+          <Link href="/marketplace/">Marketplace</Link>
+        </nav>
       </header>
 
       <main>
@@ -38,6 +42,9 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="cta">
+          <Link className="cta-btn" href="/marketplace/">Open the marketplace</Link>
+        </section>
       </main>
     </>
   );

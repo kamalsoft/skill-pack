@@ -466,6 +466,12 @@ footer { font-size: 13px; color: var(--muted); padding: 4px 4px 0; }
 .files { margin-top: 14px; }
 .files summary { cursor: pointer; color: var(--ink); font-weight: 600; font-size: 14px; }
 .files pre { margin-top: 8px; font-size: 12px; }
+body.embed .topbar, body.embed main > :not(#detail) { display: none; }
+body.embed { background: var(--surface); }
+body.embed #detail { position: static; width: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; }
+body.embed .detail-dialog .detail { max-height: none; overflow: visible; }
+body.embed .dlg-close { display: none; }
+body.embed .crumbs { display: none; }
 </style>
 </head>
 <body>
@@ -7652,6 +7658,8 @@ renderGallery();
 renderInfo();
 renderSteps();
 select(current);
+// Embed mode (used by the marketplace detail pages): show only this skill's detail, with no atlas header or list.
+if (params.get('embed')) { document.body.classList.add('embed'); detail.show(); }
 setView('simple');
 requestAnimationFrame(frame);
 init3D();
