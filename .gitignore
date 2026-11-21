@@ -42,4 +42,5 @@ out/
 next-env.d.ts
 public/atlas.html
 public/skills-index.js
+public/install.gif
 *.tsbuildinfo

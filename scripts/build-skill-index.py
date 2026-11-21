@@ -191,6 +191,13 @@ def main():
             "tier": s["tier"],
             "grade": s["grade"]["grade"] if s["grade"] else None,
             "design": bool(s["grade"] and s["grade"].get("design")),
+            "score": s["grade"].get("score") if s["grade"] else None,
+            "rank": s["grade"].get("rank") if s["grade"] else None,
+            "steps": len(s.get("protocol") or []),
+            "helperScripts": s.get("helperScripts", 0),
+            "notChecked": bool(s.get("notChecked")),
+            "walkthrough": bool(s.get("steps")),
+            "files": len(s.get("files") or []),
         }
         for s in skills
     ]

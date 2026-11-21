@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import SiteFooter from '@/components/SiteFooter';
 import { designGradeCount, groupCounts, skills, tierCounts } from '@/lib/skills';
 
 
@@ -9,19 +11,13 @@ export default function Home() {
 
   return (
     <>
-      <header className="topbar">
-        <span className="brand">
-          <span className="mark" aria-hidden="true" />
-          Skill Atlas
-        </span>
-      </header>
 
       <main>
         <section className="hero">
-          <p className="eyebrow">Skill Atlas · {total} skills installed</p>
+          <p className="eyebrow">Skill Atlas · {total} skills</p>
           <h1>Every skill has a starting point. Find yours.</h1>
           <p className="lede">
-            The skills installed in this project, grouped by family and graded A+ to D. Each skill has its steps, its grade
+            The skills in this project, grouped by family and graded A+ to D. Each skill has its steps, its grade
             and its folder.
           </p>
         </section>
@@ -38,7 +34,12 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="cta">
+          <Link className="cta-btn" href="/marketplace/">Open the marketplace</Link>
+        </section>
       </main>
+
+      <SiteFooter />
     </>
   );
 }
