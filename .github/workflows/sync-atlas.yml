@@ -6,6 +6,8 @@ on:
     paths:
       - docs/skill-atlas.html
       - docs/skills-index.js
+      - docs/install.gif
+      - binary/**
       - src/**
       - public/**
       - scripts/prepare-public.mjs

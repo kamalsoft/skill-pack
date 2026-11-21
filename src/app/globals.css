@@ -372,3 +372,10 @@ body { padding-bottom: 96px; }
 .view-icons button { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 30px; border: 0; background: transparent; color: var(--muted); border-radius: 8px; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
 .view-icons button:hover { color: var(--ink); }
 .view-icons button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 12%, transparent); }
+
+/* Install page: the download link and the walkthrough GIF. */
+a.download { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+a.download:hover { filter: brightness(1.08); }
+.demo { margin: 20px 0 0; }
+.demo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.demo figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }

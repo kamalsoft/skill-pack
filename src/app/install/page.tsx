@@ -1,8 +1,26 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import CopyButton from '@/components/CopyButton';
 import SiteFooter from '@/components/SiteFooter';
 
-const INSTALL_CMD = 'code --install-extension skill-pack-2.1.0.vsix';
-const UPDATE_CMD = 'code --install-extension skill-pack-2.1.0.vsix --force';
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const REPO = 'https://github.com/kamalsoft/skill-pack';
+
+/** The newest skill-pack-X.Y.Z.vsix in the binary folder, read at build time. */
+function latestVsix(): string {
+  const files = readdirSync(join(process.cwd(), 'binary'));
+  const found = files
+    .map((f) => /^skill-pack-(\d+)\.(\d+)\.(\d+)\.vsix$/.exec(f))
+    .filter((m): m is RegExpExecArray => m !== null)
+    .map((m) => ({ name: m[0], v: [Number(m[1]), Number(m[2]), Number(m[3])] }))
+    .sort((a, b) => a.v[0] - b.v[0] || a.v[1] - b.v[1] || a.v[2] - b.v[2]);
+  return found[found.length - 1].name;
+}
+const VSIX = latestVsix();
+const VSIX_URL = `${REPO}/raw/main/binary/${VSIX}`;
+const INSTALL_CMD = `code --install-extension ${VSIX}`;
+const UPDATE_CMD = `code --install-extension ${VSIX} --force`;
+
 const LIST_CMD = 'code --list-extensions --show-versions | grep kamalsoft';
 const UNINSTALL_CMD = 'code --uninstall-extension kamalsoft.skill-pack';
 
@@ -31,9 +49,18 @@ export default function Install() {
 
         <section className="block" aria-labelledby="step1">
           <h2 id="step1">Step 1: install the extension</h2>
-          <p>The extension is not on the VS Code Marketplace yet. Download the package from the skill-pack repository, then install it.</p>
+          <p>The extension is not on the VS Code Marketplace yet. Download the latest package, then install it.</p>
+          <p>
+            <a className="download" href={VSIX_URL} download>
+              Download {VSIX}
+            </a>
+          </p>
           <div className="cmd"><code>{INSTALL_CMD}</code><CopyButton value={INSTALL_CMD} /></div>
           <p>In VS Code, open the Extensions view (⇧⌘X), choose Install from VSIX… from the … menu, select the file, and reload if asked.</p>
+          <figure className="demo">
+            <img src={`${BASE}/install.gif`} alt="Installing the .vsix from the Extensions view, then running RLM: Install Agent Skills with the defaults. The install reports 23 files written." width={960} height={600} loading="lazy" />
+            <figcaption>Install from VSIX, then run RLM: Install Agent Skills and keep the defaults.</figcaption>
+          </figure>
         </section>
 
         <section className="block" aria-labelledby="step2">
