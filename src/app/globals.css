@@ -272,3 +272,9 @@ table.plain th { color: var(--muted); font-size: 12.5px; text-transform: upperca
 .layout-art { width: 100%; height: auto; }
 .topbar .brand { display: inline-flex; align-items: center; text-decoration: none; }
 .topbar .logo { display: block; height: 32px; width: auto; }
+.topbar .logo-dark { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-light { display: none; } :root:not([data-theme="light"]) .logo-dark { display: block; } }
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: block; }
+.theme-btn { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; margin-left: 4px; }
+.theme-btn:hover { background: var(--chip); }

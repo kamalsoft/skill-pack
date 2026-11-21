@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -21,10 +22,8 @@ export default function SiteHeader() {
   return (
     <header className="topbar">
       <Link className="brand" href="/" aria-label="Home">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcSet={`${BASE}/logo-dark.svg`} />
-          <img src={`${BASE}/logo.svg`} alt="RLM Agent Skills" height={32} className="logo" />
-        </picture>
+        <img src={`${BASE}/logo.svg`} alt="RLM Agent Skills" height={32} className="logo logo-light" />
+        <img src={`${BASE}/logo-dark.svg`} alt="" aria-hidden="true" height={32} className="logo logo-dark" />
       </Link>
       <nav className="tabs" aria-label="Main">
         {LINKS.map((l) => {
@@ -36,6 +35,7 @@ export default function SiteHeader() {
           );
         })}
       </nav>
+      <ThemeToggle />
     </header>
   );
 }
