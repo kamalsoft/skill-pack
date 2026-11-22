@@ -30,6 +30,7 @@ export default function ThemeToggle() {
       /* storage unavailable: the choice lasts for this page only */
     }
     setMode(next);
+    window.dispatchEvent(new CustomEvent('skill-atlas-theme', { detail: next }));
   }
 
   return (
