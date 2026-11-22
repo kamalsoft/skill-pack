@@ -1,24 +1,19 @@
 import Link from 'next/link';
 import SiteFooter from '@/components/SiteFooter';
-import { designGradeCount, groupCounts, skills, tierCounts } from '@/lib/skills';
-
+import { groupCounts, skills } from '@/lib/skills';
 
 export default function Home() {
   const total = skills.length;
-  const tiers = tierCounts();
   const groups = groupCounts();
-  const designs = designGradeCount();
 
   return (
     <>
-
       <main>
         <section className="hero">
           <p className="eyebrow">Skill Atlas · {total} skills</p>
           <h1>Every skill has a starting point. Find yours.</h1>
           <p className="lede">
-            The skills in this project, grouped by family and graded A+ to D. Each skill has its steps, its grade
-            and its folder.
+            Pick a group to see its skills. Not sure where to start? <Link href="/guide/">Read the guide</Link>.
           </p>
         </section>
 
@@ -26,16 +21,12 @@ export default function Home() {
           <h2 id="browse-title">Browse by group</h2>
           <div className="cards">
             {groups.map((g) => (
-              <div key={g.id} className="card group">
+              <Link key={g.id} className="card group" href={`/marketplace/?group=${g.id}#browse`}>
                 <b>{g.count}</b>
                 <h3>{g.name}</h3>
-              </div>
+              </Link>
             ))}
           </div>
-        </section>
-
-        <section className="cta">
-          <Link className="cta-btn" href="/marketplace/">Open the marketplace</Link>
         </section>
       </main>
 
