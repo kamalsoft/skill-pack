@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SiteFooter from '@/components/SiteFooter';
+import ThemeFrame from '@/components/ThemeFrame';
 import { GRADE_ORDER, groupName, groupOf, skills } from '@/lib/skills';
 
 export function generateStaticParams() {
@@ -45,11 +46,7 @@ export default async function SkillDetail({ params }: { params: Promise<{ id: st
       </div>
 
       {/* The atlas's detail view for this skill: walkthrough, output, example prompt, use it and grade. */}
-      <iframe
-        className="embed-frame"
-        title={`${skill.goal} (${skill.id})`}
-        src={`${base}/atlas.html?skill=${encodeURIComponent(skill.id)}&embed=1`}
-      />
+      <ThemeFrame title={`${skill.goal} (${skill.id})`} src={`${base}/atlas.html?skill=${encodeURIComponent(skill.id)}&embed=1`} />
       <SiteFooter />
     </>
   );
