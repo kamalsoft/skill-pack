@@ -10,7 +10,7 @@ export default function Home() {
     <>
       <main>
         <section className="hero">
-          <p className="eyebrow">Skill Atlas · {total} skills</p>
+          <p className="eyebrow">Agent Skills Hub · {total} skills</p>
           <h1>Every skill has a starting point. Find yours.</h1>
           <p className="lede">
             Pick a group to see its skills. Not sure where to start? <Link href="/guide/">Read the guide</Link>.

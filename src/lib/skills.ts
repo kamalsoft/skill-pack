@@ -1,13 +1,23 @@
 import summary from '@/data/skills.json';
 
-export type Tier = 'premium' | 'pro' | 'essentials';
+export type Group =
+  | 'engineering'
+  | 'review'
+  | 'security'
+  | 'gates'
+  | 'vulnerability'
+  | 'compliance'
+  | 'ops'
+  | 'web'
+  | 'languages'
+  | 'dotnet';
 
-/** One installed skill, as written by scripts/build-skill-index.py. */
+/** One skill from .github/skills, as written by scripts/build-skill-index.py. */
 export type Skill = {
   id: string;
   goal: string;
   family: string;
-  tier: Tier;
+  group: Group;
   grade: string | null;
   design: boolean;
   score: string | null;
@@ -22,51 +32,43 @@ export type Skill = {
 /** Grade bands from best to worst, in the order the rubric lists them. */
 export const GRADE_ORDER = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'D'];
 
-/** The top skills of a group, by the registry rank. */
-export function staffPicks(group: string, count = 3): Skill[] {
-  return skills
-    .filter((s) => groupOf(s.family) === group && s.grade)
-    .sort((a, b) => (a.rank ?? 9999) - (b.rank ?? 9999))
-    .slice(0, count);
-}
-
-export function groupName(family: string): string {
-  return GROUPS.find((g) => g.families.includes(family))?.name ?? 'Other';
-}
-
-/** Families grouped as the atlas groups them. A family not listed here goes to "Other". */
-export const GROUPS: { id: string; name: string; families: string[] }[] = [
-  { id: 'software', name: 'Software', families: ['devops', 'techops', 'web', 'core'] },
-  { id: 'ops', name: 'Operations', families: ['ops', 'pm', 'ind', 'mfg', 'ehs', 'qual'] },
-  { id: 'business', name: 'Business', families: ['sales', 'mkt', 'neg', 'fin', 'cs'] },
-  { id: 'people', name: 'People', families: ['hr', 'hrc'] },
-  { id: 'legal', name: 'Legal and risk', families: ['legal'] },
+/** The software groups the site lists, in display order. */
+export const GROUPS: { id: Group; name: string }[] = [
+  { id: 'engineering', name: 'Software engineering' },
+  { id: 'review', name: 'Code review and requirements' },
+  { id: 'security', name: 'Security' },
+  { id: 'gates', name: 'Security gates' },
+  { id: 'vulnerability', name: 'Vulnerability management' },
+  { id: 'compliance', name: 'Compliance and audit' },
+  { id: 'ops', name: 'DevOps and IT operations' },
+  { id: 'web', name: 'Web platform' },
+  { id: 'dotnet', name: 'C# and .NET' },
+  { id: 'languages', name: 'Languages' },
 ];
 
 export const skills: Skill[] = summary as Skill[];
 
-export function groupOf(family: string): string {
-  return GROUPS.find((g) => g.families.includes(family))?.id ?? 'other';
+export function groupName(skill: Pick<Skill, 'group'>): string {
+  return GROUPS.find((g) => g.id === skill.group)?.name ?? 'Other';
 }
 
-export type GroupCount = { id: string; name: string; count: number };
+export function groupOf(skill: Pick<Skill, 'group'>): Group {
+  return skill.group;
+}
 
-/** Skill counts per group, in the order of GROUPS, with Other last. */
+/** The top skills of a group, by the registry rank. */
+export function staffPicks(group: Group, count = 3): Skill[] {
+  return skills
+    .filter((s) => s.group === group && s.grade)
+    .sort((a, b) => (a.rank ?? 9999) - (b.rank ?? 9999))
+    .slice(0, count);
+}
+
+export type GroupCount = { id: Group; name: string; count: number };
+
+/** Skill counts per group, in the order of GROUPS. */
 export function groupCounts(): GroupCount[] {
-  const counts = new Map<string, number>();
-  for (const s of skills) counts.set(groupOf(s.family), (counts.get(groupOf(s.family)) ?? 0) + 1);
-  const rows = GROUPS.map((g) => ({ id: g.id, name: g.name, count: counts.get(g.id) ?? 0 }));
-  rows.push({ id: 'other', name: 'Other', count: counts.get('other') ?? 0 });
-  return rows.filter((r) => r.count > 0);
-}
-
-export type TierCount = { tier: Tier; count: number };
-
-export function tierCounts(): TierCount[] {
-  return (['premium', 'pro', 'essentials'] as Tier[]).map((tier) => ({
-    tier,
-    count: skills.filter((s) => s.tier === tier).length,
-  }));
+  return GROUPS.map((g) => ({ id: g.id, name: g.name, count: skills.filter((s) => s.group === g.id).length })).filter((r) => r.count > 0);
 }
 
 export function designGradeCount(): number {

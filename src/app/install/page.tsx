@@ -35,8 +35,6 @@ const AGENT_FOLDERS = [
 
 const COMMANDS = [
   ['RLM: Install Agent Skills', 'Installs or updates the skills in the open project. Asks how helpers run, which agents, and which skills.'],
-  ['RLM: Enter Licence Key', 'Checks a key offline and stores it in VS Code’s secret storage on this machine. Unlocks pro or premium skills in every project.'],
-  ['RLM: Remove Licence Key', 'Deletes the stored key. Essentials skills keep working.'],
 ];
 
 export default function Install() {
@@ -127,7 +125,6 @@ export default function Install() {
 
         <section className="block" aria-labelledby="uninstall">
           <h2 id="uninstall">Uninstall the extension</h2>
-          <p>If you entered a licence key, run <b>RLM: Remove Licence Key</b> first, so the key does not stay in VS Code&apos;s secret storage.</p>
           <div className="cmd"><code>{UNINSTALL_CMD}</code><CopyButton value={UNINSTALL_CMD} /></div>
           <p>Quit VS Code completely and start it again. A window reload is not enough: VS Code removes uninstalled extensions only on a full restart.</p>
           <p>To check that nothing is left, this command should print nothing:</p>

@@ -6,10 +6,10 @@ Graded on 2026-11-19 against the skills as committed in `2407d3e`. Re-grade at e
 
 ## Scope
 
-- **What is graded:** the 33 skills in `skills/registry.json`. The grade decides the tier (see "Tier rule" below); the tier never affects the grade.
-- **Reference project:** a team that builds and runs a commercial web application or service, with a front end, APIs, a database, third-party dependencies and a CI pipeline. Usage and presence are judged for this project. A team with a different product (for example a browser extension, or a decentralized identity system) should raise the presence and usage of the skills that match it; the reasoning column says where this applies.
+- **What is graded:** the 33 skills in `skills/registry.json`.
+- **Reference project:** a team that builds and runs a production web application or service, with a front end, APIs, a database, third-party dependencies and a CI pipeline. Usage and presence are judged for this project. A team with a different product (for example a browser extension, or a decentralized identity system) should raise the presence and usage of the skills that match it; the reasoning column says where this applies.
 - **Evidence:** a design review of each `SKILL.md`: its method, verification steps, evidence rules, output format, not-checked list and helpers. No skill has yet been run against a model with measured results (backlog B-1, B-9, B-23 to B-25, B-29, B-34). These are therefore **design grades**. When a skill is validated, its support-strength score is replaced by the measured result and the skill is re-graded.
-- **Not graded:** the quality of a particular model's output, and the commercial value of a tier.
+- **Not graded:** the quality of a particular model's output.
 
 ## Criteria and weights
 
@@ -31,7 +31,7 @@ Score = 0.35 S + 0.20 I + 0.20 V + 0.15 U + 0.10 P
 
 | Grade | Score | Meaning | Action |
 | --- | --- | --- | --- |
-| **A+** | 4.60 to 5.00 | Essential. Strongly specified and needed by almost every project. | Default on where the tier allows. Validate first. |
+| **A+** | 4.60 to 5.00 | Essential. Strongly specified and needed by almost every project. | Default on. Validate first. |
 | **A** | 4.30 to 4.59 | Core. High value with a strong method. | Recommend in the install picker. |
 | **A-** | 4.00 to 4.29 | Strong. High value; one criterion holds it back. | Recommend; fix the named limit. |
 | **B+** | 3.70 to 3.99 | Valuable for many projects, or vital for some. | Offer; keep improving the method. |
@@ -43,55 +43,44 @@ Score = 0.35 S + 0.20 I + 0.20 V + 0.15 U + 0.10 P
 
 Distribution: A+ 3, A 5, A- 3, B+ 7, B 8, B- 0, C+ 5, C 2, D 0.
 
-## Tier rule
-
-The grade decides the subscription tier. The best-supported, highest-value skills are premium. Essentials is the entry tier: it installs without a key.
-
-| Grades | Tier | Skills now |
-| --- | --- | --- |
-| A+, A, A- | **premium** | 11 |
-| B+, B, B- | **pro** | 15 |
-| C+, C, D | **essentials** | 7 |
-
-The rule is enforced: `skills/registry.json` holds each skill's grade and tier, `scripts/new-skill.mjs` derives the tier from `--grade`, and `npm test` fails if a tier does not follow its grade, or if the grade or tier in this page, docs/SKILLS.md or the consumer guide differs from the registry. A re-grade that crosses a band boundary changes the skill's tier: update the registry, the `<!-- tier: -->` line in its `SKILL.md`, and every document, then run `npm test`.
 
 ## Grades
 
-| Rank | Skill | Category | Tier | S | I | V | U | P | Score | Grade |
+| Rank | Skill | Category | S | I | V | U | P | Score | Grade |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `code-review` | Engineering review | premium | 5 | 5 | 5 | 5 | 5 | 5.00 | **A+** |
-| 2 | `rlm-security-audit` | Analysis (chunked) | premium | 5 | 5 | 5 | 3 | 5 | 4.70 | **A+** |
-| 3 | `web-client-security` | Web platform | premium | 5 | 5 | 5 | 3 | 4 | 4.60 | **A+** |
-| 4 | `rlm-llm-app-review` | Security and risk | premium | 5 | 5 | 5 | 3 | 3 | 4.50 | **A** |
-| 5 | `rlm-test-gap-analysis` | Analysis (chunked) | premium | 5 | 4 | 4 | 4 | 5 | 4.45 | **A** |
-| 6 | `rlm-accessibility-audit` | Web platform | premium | 5 | 4 | 5 | 3 | 4 | 4.40 | **A** |
-| 7 | `web-forms-autofill` | Web platform | premium | 5 | 4 | 4 | 4 | 4 | 4.35 | **A** |
-| 8 | `dependency-audit` | Engineering review | premium | 4 | 4 | 5 | 4 | 5 | 4.30 | **A** |
-| 9 | `db-migration-safety` | Engineering review | premium | 4 | 5 | 5 | 3 | 4 | 4.25 | **A-** |
-| 10 | `threat-model` | Security and risk | premium | 4 | 5 | 5 | 3 | 4 | 4.25 | **A-** |
-| 11 | `rlm-refactor-planner` | Analysis (chunked) | premium | 5 | 4 | 3 | 3 | 5 | 4.10 | **A-** |
-| 12 | `browser-extension-review` | Web platform | pro | 5 | 4 | 5 | 2 | 1 | 3.95 | **B+** |
-| 13 | `rlm-performance-review` | Analysis (chunked) | pro | 4 | 4 | 4 | 3 | 5 | 3.95 | **B+** |
-| 14 | `cicd-pipeline-review` | Domain review | pro | 4 | 4 | 5 | 2 | 4 | 3.90 | **B+** |
-| 15 | `rlm-privacy-review` | Analysis (chunked) | pro | 4 | 4 | 5 | 2 | 4 | 3.90 | **B+** |
-| 16 | `api-contract-review` | Engineering review | pro | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
-| 17 | `rlm-log-triage` | Analysis (chunked) | pro | 4 | 4 | 4 | 2 | 4 | 3.70 | **B+** |
-| 18 | `rlm-migration-planner` | Analysis (chunked) | pro | 4 | 4 | 4 | 2 | 4 | 3.70 | **B+** |
-| 19 | `stack-auditor` | Domain review | pro | 4 | 3 | 4 | 3 | 4 | 3.65 | **B** |
-| 20 | `web-performance` | Web platform | pro | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
-| 21 | `web-css-layout` | Web platform | pro | 4 | 3 | 3 | 4 | 4 | 3.60 | **B** |
-| 22 | `web-ui-components` | Web platform | pro | 4 | 3 | 3 | 4 | 4 | 3.60 | **B** |
-| 23 | `license-attribution` | Compliance | pro | 4 | 3 | 4 | 2 | 4 | 3.50 | **B** |
-| 24 | `memory-manager` | Memory | pro | 4 | 3 | 2 | 4 | 5 | 3.50 | **B** |
-| 25 | `trust-layer-validator` | Domain review | pro | 4 | 4 | 5 | 1 | 1 | 3.45 | **B** |
-| 26 | `web-app-platform` | Web platform | pro | 4 | 3 | 4 | 2 | 3 | 3.40 | **B** |
-| 27 | `rlm-doc-generator` | Analysis (chunked) | essentials | 3 | 3 | 2 | 3 | 5 | 3.00 | **C+** |
-| 28 | `audit-evidence-collector` | Compliance | essentials | 4 | 3 | 3 | 1 | 2 | 2.95 | **C+** |
-| 29 | `token-saver` | Efficiency | essentials | 3 | 2 | 1 | 5 | 5 | 2.90 | **C+** |
-| 30 | `incident-postmortem` | Operations | essentials | 3 | 3 | 3 | 2 | 3 | 2.85 | **C+** |
-| 31 | `compliance-control-check` | Compliance | essentials | 3 | 3 | 4 | 1 | 2 | 2.80 | **C+** |
-| 32 | `release-notes` | Engineering review | essentials | 3 | 2 | 2 | 3 | 4 | 2.70 | **C** |
-| 33 | `web-built-in-ai` | Web platform | essentials | 4 | 2 | 3 | 1 | 1 | 2.65 | **C** |
+| 1 | `code-review` | Engineering review | 5 | 5 | 5 | 5 | 5 | 5.00 | **A+** |
+| 2 | `rlm-security-audit` | Analysis (chunked) | 5 | 5 | 5 | 3 | 5 | 4.70 | **A+** |
+| 3 | `web-client-security` | Web platform | 5 | 5 | 5 | 3 | 4 | 4.60 | **A+** |
+| 4 | `rlm-llm-app-review` | Security and risk | 5 | 5 | 5 | 3 | 3 | 4.50 | **A** |
+| 5 | `rlm-test-gap-analysis` | Analysis (chunked) | 5 | 4 | 4 | 4 | 5 | 4.45 | **A** |
+| 6 | `rlm-accessibility-audit` | Web platform | 5 | 4 | 5 | 3 | 4 | 4.40 | **A** |
+| 7 | `web-forms-autofill` | Web platform | 5 | 4 | 4 | 4 | 4 | 4.35 | **A** |
+| 8 | `dependency-audit` | Engineering review | 4 | 4 | 5 | 4 | 5 | 4.30 | **A** |
+| 9 | `db-migration-safety` | Engineering review | 4 | 5 | 5 | 3 | 4 | 4.25 | **A-** |
+| 10 | `threat-model` | Security and risk | 4 | 5 | 5 | 3 | 4 | 4.25 | **A-** |
+| 11 | `rlm-refactor-planner` | Analysis (chunked) | 5 | 4 | 3 | 3 | 5 | 4.10 | **A-** |
+| 12 | `browser-extension-review` | Web platform | 5 | 4 | 5 | 2 | 1 | 3.95 | **B+** |
+| 13 | `rlm-performance-review` | Analysis (chunked) | 4 | 4 | 4 | 3 | 5 | 3.95 | **B+** |
+| 14 | `cicd-pipeline-review` | Domain review | 4 | 4 | 5 | 2 | 4 | 3.90 | **B+** |
+| 15 | `rlm-privacy-review` | Analysis (chunked) | 4 | 4 | 5 | 2 | 4 | 3.90 | **B+** |
+| 16 | `api-contract-review` | Engineering review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 17 | `rlm-log-triage` | Analysis (chunked) | 4 | 4 | 4 | 2 | 4 | 3.70 | **B+** |
+| 18 | `rlm-migration-planner` | Analysis (chunked) | 4 | 4 | 4 | 2 | 4 | 3.70 | **B+** |
+| 19 | `stack-auditor` | Domain review | 4 | 3 | 4 | 3 | 4 | 3.65 | **B** |
+| 20 | `web-performance` | Web platform | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
+| 21 | `web-css-layout` | Web platform | 4 | 3 | 3 | 4 | 4 | 3.60 | **B** |
+| 22 | `web-ui-components` | Web platform | 4 | 3 | 3 | 4 | 4 | 3.60 | **B** |
+| 23 | `license-attribution` | Compliance | 4 | 3 | 4 | 2 | 4 | 3.50 | **B** |
+| 24 | `memory-manager` | Memory | 4 | 3 | 2 | 4 | 5 | 3.50 | **B** |
+| 25 | `trust-layer-validator` | Domain review | 4 | 4 | 5 | 1 | 1 | 3.45 | **B** |
+| 26 | `web-app-platform` | Web platform | 4 | 3 | 4 | 2 | 3 | 3.40 | **B** |
+| 27 | `rlm-doc-generator` | Analysis (chunked) | 3 | 3 | 2 | 3 | 5 | 3.00 | **C+** |
+| 28 | `audit-evidence-collector` | Compliance | 4 | 3 | 3 | 1 | 2 | 2.95 | **C+** |
+| 29 | `token-saver` | Efficiency | 3 | 2 | 1 | 5 | 5 | 2.90 | **C+** |
+| 30 | `incident-postmortem` | Operations | 3 | 3 | 3 | 2 | 3 | 2.85 | **C+** |
+| 31 | `compliance-control-check` | Compliance | 3 | 3 | 4 | 1 | 2 | 2.80 | **C+** |
+| 32 | `release-notes` | Engineering review | 3 | 2 | 2 | 3 | 4 | 2.70 | **C** |
+| 33 | `web-built-in-ai` | Web platform | 4 | 2 | 3 | 1 | 1 | 2.65 | **C** |
 
 ## Reasoning per skill
 
@@ -246,7 +235,7 @@ Each entry gives the reason for the scores and what would raise the grade.
 ## What the grades show
 
 - **Security and correctness skills lead.** `code-review`, `rlm-security-audit` and `web-client-security` score A+: they prevent the most severe failures and have the strongest methods.
-- **The tier follows the grade.** 11 skills graded A- or better are premium, 15 graded B+ to B- are pro, and 7 graded C+ or lower are essentials. Without a key, only the essentials skills install.
+- **Grade bands:** 11 skills are graded A- or better, 15 graded B+ to B-, and 7 graded C+ or lower.
 - **Specific weaknesses lower some grades,** and each has a named fix: `rlm-doc-generator` and `memory-manager` have no not-checked list; `api-contract-review`, `rlm-migration-planner` and `incident-postmortem` lack an explicit verification pass; `compliance-control-check` rests on a reference table that a practitioner has not checked.
 - **No skill is graded D.** The lowest grades (`release-notes`, `web-built-in-ai`) reflect narrow benefit or early technology, not a broken method.
 

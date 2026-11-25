@@ -2,11 +2,12 @@
 """Write docs/skills-index.js from the skills installed in a folder.
 
 Usage: python3 scripts/build-skill-index.py [skills-folder]
-Default folder: .claude/skills in this repository.
+Default folder: .github/skills in this repository, the single source for the site.
+Only software-engineering skills are listed (see SOFTWARE_DOMAINS).
 
-Grades and tiers come from scripts/registry.json, a snapshot of skills/registry.json in the
+Grades come from scripts/registry.json, a snapshot of skills/registry.json in the
 vscode-rlm source (commit recorded in scripts/GRADING.md). The five criteria scores come from
-docs/skill-grade.md where a skill is listed there. The atlas (docs/skill-atlas.html) loads the output.
+docs/skill-grade.md where a skill is listed there. The archived atlas reads docs/skills-index.js, which is no longer rebuilt.
 """
 import json
 import re
@@ -14,13 +15,29 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "skills-index.js"
 SUMMARY = ROOT / "src" / "data" / "skills.json"
+DETAILS = ROOT / "public" / "skills"
 ANIMATIONS = ROOT / "scripts" / "animations"
 REGISTRY = ROOT / "scripts" / "registry.json"
 GRADE_DOC = ROOT / "docs" / "skill-grade.md"
-TIER = re.compile(r"<!--\s*tier:\s*(\w+)\s*-->")
 BAND_ORDER = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "D"]
+# Registry domains listed on the site, and the group each one (or each named skill) falls in.
+SOFTWARE_DOMAINS = {"software-engineering", "web-platform", "devops", "techops", "software-compliance", "languages",
+                    "dotnet", "security-gates", "vulnerability", "compliance", "code-review"}
+GROUP_BY_DOMAIN = {
+    "software-engineering": "engineering",
+    "web-platform": "web",
+    "devops": "ops",
+    "techops": "ops",
+    "software-compliance": "compliance",
+    "languages": "languages",
+    "dotnet": "dotnet",
+    "security-gates": "gates",
+    "vulnerability": "vulnerability",
+    "compliance": "compliance",
+    "code-review": "review",
+}
+SECURITY_SKILLS = {"rlm-security-audit", "threat-model", "rlm-privacy-review", "rlm-llm-app-review", "web-client-security"}
 
 
 def frontmatter(text):
@@ -88,8 +105,14 @@ def generic_animation(steps):
 
 
 def registry_grades():
-    """skillName -> {grade, tier, folder} from the registry snapshot."""
-    return {r["skillName"]: {"grade": r["grade"], "tier": r["tier"], "folder": r["folder"]} for r in json.loads(REGISTRY.read_text(encoding="utf-8"))}
+    """skillName -> {grade, folder, domain} from the registry snapshot."""
+    return {r["skillName"]: {"grade": r["grade"], "folder": r["folder"], "domain": r["domain"]} for r in json.loads(REGISTRY.read_text(encoding="utf-8"))}
+
+
+def group_of(name, registered):
+    if name in SECURITY_SKILLS:
+        return "security"
+    return GROUP_BY_DOMAIN[registered["domain"]]
 
 
 def criteria_scores(registry):
@@ -140,18 +163,17 @@ def skill_entry(folder, grades, criteria):
         "why": "",
         "protocol": steps,
         "path": folder.relative_to(ROOT).as_posix() if folder.is_relative_to(ROOT) else str(folder),
-        "files": bundled_files(folder),
+        "files": bundled_files(folder, limit=None),
         "helperScripts": len([f for f in bundled_files(folder, limit=None) if f.startswith("scripts/")]),
         "notChecked": "Not checked" in text,
     }
+    entry["group"] = group_of(name, registered) if registered else None
     if registered:
         extra = criteria.get(name, {})
         # No skill has been validated against a model, so every grade is a design grade.
-        entry["grade"] = {"grade": registered["grade"], "tier": registered["tier"], "score": extra.get("score"), "scores": extra.get("scores"), "design": True}
-        entry["tier"] = registered["tier"]
+        entry["grade"] = {"grade": registered["grade"], "score": extra.get("score"), "scores": extra.get("scores"), "design": True}
     else:
         entry["grade"] = None
-        entry["tier"] = ""
     animation = ANIMATIONS / f"{name}.json"
     if animation.is_file():
         # Hand-written animation: items, steps, outcome and example.
@@ -173,22 +195,22 @@ def rank(skills):
 
 
 def main():
-    source = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / ".claude" / "skills"
+    source = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / ".github" / "skills"
     if not source.is_dir():
         sys.exit(f"Not a folder: {source}")
     registry = registry_grades()
     criteria = criteria_scores(registry)
     folders = sorted(p for p in source.iterdir() if (p / "SKILL.md").is_file())
+    folders = [p for p in folders if p.name in registry and registry[p.name]["domain"] in SOFTWARE_DOMAINS]
     skills = [skill_entry(p, registry, criteria) for p in folders]
     rank(skills)
     missing = [s["id"] for s in skills if not s["grade"]]
-    OUT.write_text("window.SKILL_INDEX = " + json.dumps({"skills": skills}, indent=1) + ";\n", encoding="utf-8")
     summary = [
         {
             "id": s["id"],
             "goal": s["goal"],
             "family": s["id"][4:].split("-")[0] if s["id"].startswith("rlm-") else s["id"],
-            "tier": s["tier"],
+            "group": s["group"],
             "grade": s["grade"]["grade"] if s["grade"] else None,
             "design": bool(s["grade"] and s["grade"].get("design")),
             "score": s["grade"].get("score") if s["grade"] else None,
@@ -203,7 +225,17 @@ def main():
     ]
     SUMMARY.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY.write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Wrote {len(skills)} skills from {source} to {OUT} and {SUMMARY}")
+    # One details file per skill, served from public/skills/ next to its SKILL.md and zip.
+    DETAILS.mkdir(parents=True, exist_ok=True)
+    for old in DETAILS.glob("*.json"):
+        old.unlink()
+    for s in skills:
+        detail = dict(s)
+        detail["skillMd"] = f"skill-md/{s['id']}.md"
+        detail["zip"] = f"downloads/{s['id']}.zip"
+        (DETAILS / f"{s['id']}.json").write_text(json.dumps(detail, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (DETAILS / "index.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Wrote {len(skills)} skills from {source} to {SUMMARY}")
     if missing:
         print(f"Not in the registry snapshot: {len(missing)} ({', '.join(missing[:5])}...)")
 

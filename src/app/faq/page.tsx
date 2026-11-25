@@ -3,7 +3,7 @@ import SiteFooter from '@/components/SiteFooter';
 const QUESTIONS: { q: string; a: string }[] = [
   {
     q: 'Does it need an API key?',
-    a: 'No model API key. The extension makes no model calls. The agent you use sends the code it reads to its own model provider, under your subscription. Essentials skills install without a key. Pro and premium skills need a licence key.',
+    a: 'No model API key. The extension makes no model calls. The agent you use sends the code it reads to its own model provider, under your own subscription.',
   },
   {
     q: 'Does it change my code?',

@@ -2,7 +2,7 @@
 
 The package has thirty-three skills. This page explains what each one is for, how to ask for it, and its pros and cons. For installing them, see [DOCUMENTATION.md](DOCUMENTATION.md).
 
-Every skill has a grade from A+ to D, and the grade sets its tier: A+ to A- are **premium** (11 skills), B+ to B- are **pro** (15) and C+ to D are **essentials** (7). Essentials skills install without a key; pro and premium skills need a licence key. The criteria and the reasoning for each grade are in [skill-grade.md](skill-grade.md).
+Every skill has a grade from A+ to D. The criteria and the reasoning for each grade are in [skill-grade.md](skill-grade.md).
 
 ## Choosing a skill
 
@@ -19,41 +19,41 @@ Keep the default selection unless you have a reason to change it. Each selected 
 
 Skills marked **Off** are not selected in the install picker. Select them there when you need them.
 
-| Skill | Use it for | Default | Tier | Grade | Point it at |
-| --- | --- | --- | --- | --- | --- |
-| `rlm-security-audit` | Vulnerabilities, leaked secrets, injection | On | premium | A+ | A repository or folder |
-| `rlm-refactor-planner` | Import cycles, coupling, a phased refactor plan | On | premium | A- | A repository or module |
-| `rlm-doc-generator` | Module and public API documentation | On | essentials | C+ | A package or folder |
-| `rlm-test-gap-analysis` | Untested behaviour and weak assertions | On | premium | A | Source and test folders |
-| `rlm-migration-planner` | Framework, runtime or major-version migration | On | pro | B+ | Source and target versions |
-| `rlm-log-triage` | Errors and likely causes in incident logs | On | pro | B+ | A folder of log files |
-| `rlm-privacy-review` | Where personal data is collected, stored and shared | On | pro | B+ | A repository or folder |
-| `code-review` | A branch, pull request or diff before merge | On | premium | A+ | A branch or diff |
-| `dependency-audit` | Vulnerable, outdated or duplicated dependencies | On | premium | A | Manifests and lock files |
-| `release-notes` | Release notes from commits and merged pull requests | Off | essentials | C | Git history |
-| `api-contract-review` | Breaking changes in OpenAPI, protobuf or GraphQL | On | pro | B+ | Schema and route changes |
-| `threat-model` | Threats to a system or change, using STRIDE | On | premium | A- | A system or design |
-| `cicd-pipeline-review` | Pipeline secrets, permissions and deployments | On | pro | B+ | Pipeline files |
-| `stack-auditor` | Configuration, Docker and environment variables | Off | pro | B | Configuration and Docker files |
-| `trust-layer-validator` | Decentralized identity and credential code | Off | pro | B | Identity and credential files |
-| `incident-postmortem` | A blameless postmortem after an incident | Off | essentials | C+ | Timeline, alerts and notes |
-| `compliance-control-check` | Which controls have evidence in the repository | Off | essentials | C+ | A control list you supply |
-| `audit-evidence-collector` | Change, review and pipeline evidence for an audit period | Off | essentials | C+ | An audit period |
-| `license-attribution` | Dependency licences against a policy, and NOTICE text | Off | pro | B | Manifests and a licence policy |
-| `memory-manager` | Recording and recalling past requests and answers | On | pro | B | Nothing; it works from your requests |
-| `token-saver` | Shorter answers: no filler, diff-only edits | On | essentials | C+ | Nothing; it changes how answers are written |
-| `rlm-llm-app-review` | Prompt injection and unsafe model output in apps that call a model | Off | premium | A | A repository with model calls |
-| `rlm-performance-review` | N+1 queries, blocking calls and code that will not scale | Off | pro | B+ | A repository, plus a profile if available |
-| `db-migration-safety` | Locks, data loss and deploy-order breakage in migrations | Off | premium | A- | A branch with migrations |
-| `web-client-security` | Passkeys, CSP, Trusted Types and cross-origin messaging | Off | premium | A+ | Sign-in code, HTML sinks, headers |
-| `web-forms-autofill` | Forms that browsers and password managers can fill | Off | premium | A | Form markup and handlers |
-| `rlm-accessibility-audit` | Accessibility failures, each tied to WCAG 2.2 | Off | premium | A | Front-end templates, components and styles |
-| `browser-extension-review` | Manifest V3 permissions, messaging and store readiness | Off | pro | B+ | Extension manifest and source |
-| `web-performance` | Core Web Vitals: LCP, INP and CLS | Off | pro | B | Pages, plus field data if available |
-| `web-css-layout` | Modern CSS layout, theming and typography | Off | pro | B | Stylesheets and browser targets |
-| `web-ui-components` | Dialogs, menus and other components, keyboard-ready | Off | pro | B | Component source |
-| `web-app-platform` | Installable and offline apps, origin moves, dates and locales | Off | pro | B | Manifest, service worker, date code |
-| `web-built-in-ai` | On-device browser AI and tools for browser agents | Off | essentials | C | Browser AI calls and agent tools |
+| Skill | Use it for | Default | Grade | Point it at |
+| --- | --- | --- | --- | --- |
+| `rlm-security-audit` | Vulnerabilities, leaked secrets, injection | On | A+ | A repository or folder |
+| `rlm-refactor-planner` | Import cycles, coupling, a phased refactor plan | On | A- | A repository or module |
+| `rlm-doc-generator` | Module and public API documentation | On | C+ | A package or folder |
+| `rlm-test-gap-analysis` | Untested behaviour and weak assertions | On | A | Source and test folders |
+| `rlm-migration-planner` | Framework, runtime or major-version migration | On | B+ | Source and target versions |
+| `rlm-log-triage` | Errors and likely causes in incident logs | On | B+ | A folder of log files |
+| `rlm-privacy-review` | Where personal data is collected, stored and shared | On | B+ | A repository or folder |
+| `code-review` | A branch, pull request or diff before merge | On | A+ | A branch or diff |
+| `dependency-audit` | Vulnerable, outdated or duplicated dependencies | On | A | Manifests and lock files |
+| `release-notes` | Release notes from commits and merged pull requests | Off | C | Git history |
+| `api-contract-review` | Breaking changes in OpenAPI, protobuf or GraphQL | On | B+ | Schema and route changes |
+| `threat-model` | Threats to a system or change, using STRIDE | On | A- | A system or design |
+| `cicd-pipeline-review` | Pipeline secrets, permissions and deployments | On | B+ | Pipeline files |
+| `stack-auditor` | Configuration, Docker and environment variables | Off | B | Configuration and Docker files |
+| `trust-layer-validator` | Decentralized identity and credential code | Off | B | Identity and credential files |
+| `incident-postmortem` | A blameless postmortem after an incident | Off | C+ | Timeline, alerts and notes |
+| `compliance-control-check` | Which controls have evidence in the repository | Off | C+ | A control list you supply |
+| `audit-evidence-collector` | Change, review and pipeline evidence for an audit period | Off | C+ | An audit period |
+| `license-attribution` | Dependency licences against a policy, and NOTICE text | Off | B | Manifests and a licence policy |
+| `memory-manager` | Recording and recalling past requests and answers | On | B | Nothing; it works from your requests |
+| `token-saver` | Shorter answers: no filler, diff-only edits | On | C+ | Nothing; it changes how answers are written |
+| `rlm-llm-app-review` | Prompt injection and unsafe model output in apps that call a model | Off | A | A repository with model calls |
+| `rlm-performance-review` | N+1 queries, blocking calls and code that will not scale | Off | B+ | A repository, plus a profile if available |
+| `db-migration-safety` | Locks, data loss and deploy-order breakage in migrations | Off | A- | A branch with migrations |
+| `web-client-security` | Passkeys, CSP, Trusted Types and cross-origin messaging | Off | A+ | Sign-in code, HTML sinks, headers |
+| `web-forms-autofill` | Forms that browsers and password managers can fill | Off | A | Form markup and handlers |
+| `rlm-accessibility-audit` | Accessibility failures, each tied to WCAG 2.2 | Off | A | Front-end templates, components and styles |
+| `browser-extension-review` | Manifest V3 permissions, messaging and store readiness | Off | B+ | Extension manifest and source |
+| `web-performance` | Core Web Vitals: LCP, INP and CLS | Off | B | Pages, plus field data if available |
+| `web-css-layout` | Modern CSS layout, theming and typography | Off | B | Stylesheets and browser targets |
+| `web-ui-components` | Dialogs, menus and other components, keyboard-ready | Off | B | Component source |
+| `web-app-platform` | Installable and offline apps, origin moves, dates and locales | Off | B | Manifest, service worker, date code |
+| `web-built-in-ai` | On-device browser AI and tools for browser agents | Off | C | Browser AI calls and agent tools |
 
 ## How the chunked skills work
 
@@ -73,7 +73,7 @@ Narrow any run with a folder or pattern in your request, such as "only `src/`".
 
 ### rlm-security-audit
 
-**Tier:** premium · **Grade:** A+
+**Grade:** A+
 
 **Use it for:** a security review of code that is too large to read in one pass.
 
@@ -86,7 +86,7 @@ The agent checks each piece for hardcoded secrets, injection, unsafe deserializa
 
 ### rlm-refactor-planner
 
-**Tier:** premium · **Grade:** A-
+**Grade:** A-
 
 **Use it for:** planning a refactor: which modules depend on which, where the cycles are, and the order of the work.
 
@@ -99,7 +99,7 @@ The agent starts from the import graph, which lists the cycles and the most-impo
 
 ### rlm-doc-generator
 
-**Tier:** essentials · **Grade:** C+
+**Grade:** C+
 
 **Use it for:** documentation for the modules and public API of a large codebase, with an overview of how they connect.
 
@@ -112,7 +112,7 @@ The agent collects each module's purpose and public signatures, then writes one 
 
 ### rlm-test-gap-analysis
 
-**Tier:** premium · **Grade:** A
+**Grade:** A
 
 **Use it for:** finding risky code that has no test, and tests that pass without checking anything.
 
@@ -125,7 +125,7 @@ The agent uses the project's coverage report when there is one, reviews the sour
 
 ### rlm-migration-planner
 
-**Tier:** pro · **Grade:** B+
+**Grade:** B+
 
 **Use it for:** moving from one framework, runtime or major version to another, such as "Python 3.9 to 3.12" or "React 17 to 18".
 
@@ -138,7 +138,7 @@ Name the source and the target. The skill asks if either is missing. The agent l
 
 ### rlm-log-triage
 
-**Tier:** pro · **Grade:** B+
+**Grade:** B+
 
 **Use it for:** an incident with many log lines, where you need to know what failed first and why.
 
@@ -153,7 +153,7 @@ The agent groups the errors by signature, counts each group with its first and l
 
 ### rlm-privacy-review
 
-**Tier:** pro · **Grade:** B+
+**Grade:** B+
 
 **Use it for:** a data-protection review of a large codebase: where personal data is collected, stored, logged, shared with third parties and deleted.
 
@@ -166,7 +166,7 @@ The agent builds a data inventory, follows the flows between components, and lis
 
 ### rlm-performance-review (Off)
 
-**Tier:** pro · **Grade:** B+
+**Grade:** B+
 
 **Use it for:** a slow service, a planned load increase, or the question of where the code will not scale.
 
@@ -183,7 +183,7 @@ The agent chunks the code and looks in each chunk for queries in loops, blocking
 
 ### code-review
 
-**Tier:** premium · **Grade:** A+
+**Grade:** A+
 
 **Use it for:** reviewing a branch, pull request or diff before merge.
 
@@ -196,7 +196,7 @@ The agent reads the diff file by file, checks the code around each changed funct
 
 ### dependency-audit
 
-**Tier:** premium · **Grade:** A
+**Grade:** A
 
 **Use it for:** supply-chain risk before a release: known vulnerabilities, unmaintained packages, licences and duplicate versions.
 
@@ -209,7 +209,7 @@ The agent finds the manifests and lock files, runs the audit tools that are inst
 
 ### release-notes (Off)
 
-**Tier:** essentials · **Grade:** C
+**Grade:** C
 
 **Use it for:** release notes and changelog entries from commits and merged pull requests since the last tag.
 
@@ -222,7 +222,7 @@ The agent groups the changes by impact and writes upgrade steps for each breakin
 
 ### api-contract-review
 
-**Tier:** pro · **Grade:** B+
+**Grade:** B+
 
 **Use it for:** a change to an OpenAPI, protobuf or GraphQL contract, or to the routes behind it, before a release.
 
@@ -235,7 +235,7 @@ The agent compares the contract with the previous version, marks each change as 
 
 ### db-migration-safety (Off)
 
-**Tier:** premium · **Grade:** A-
+**Grade:** A-
 
 **Use it for:** a branch or pull request that adds or changes a database migration.
 
@@ -252,7 +252,7 @@ The agent lists the migration files in the change, reads the SQL (printing it fr
 
 ### threat-model
 
-**Tier:** premium · **Grade:** A-
+**Grade:** A-
 
 **Use it for:** a threat model of a system or change, before a security review, when you add an external interface, or when you design something new.
 
@@ -265,7 +265,7 @@ The agent lists the routes, handlers and configuration, draws a data-flow diagra
 
 ### rlm-llm-app-review (Off)
 
-**Tier:** premium · **Grade:** A
+**Grade:** A
 
 **Use it for:** an application that calls a language model or runs an agent with tools, before release or after adding a model feature.
 
@@ -284,7 +284,7 @@ These skills review front-end work on the modern web platform. All are off by de
 
 ### web-client-security (Off)
 
-**Tier:** premium · **Grade:** A+
+**Grade:** A+
 
 **Use it for:** adding sign-in or passkeys, rendering untrusted HTML, embedding third-party scripts, or reviewing front-end security.
 
@@ -297,7 +297,7 @@ The agent lists sign-in flows, HTML sinks, message channels, third-party origins
 
 ### web-forms-autofill (Off)
 
-**Tier:** premium · **Grade:** A
+**Grade:** A
 
 **Use it for:** building or reviewing sign-in, sign-up, checkout, address or any data-entry form.
 
@@ -310,7 +310,7 @@ The agent lists every field with its type, name, label, autocomplete token and v
 
 ### rlm-accessibility-audit (Off)
 
-**Tier:** premium · **Grade:** A
+**Grade:** A
 
 **Use it for:** an accessibility review of a whole front end, before release, or after a report from an assistive-technology user.
 
@@ -323,7 +323,7 @@ The agent limits the scope to templates, components and styles, runs any checker
 
 ### browser-extension-review (Off)
 
-**Tier:** pro · **Grade:** B+
+**Grade:** B+
 
 **Use it for:** writing, reviewing or preparing to publish a Manifest V3 browser extension.
 
@@ -336,7 +336,7 @@ The agent reads the manifest first, then the service worker, content scripts and
 
 ### web-performance (Off)
 
-**Tier:** pro · **Grade:** B
+**Grade:** B
 
 **Use it for:** a page that is slow to load or respond, failing Core Web Vitals, or a heavy front-end change before release.
 
@@ -349,7 +349,7 @@ The agent asks for field data, finds the largest-content element, scripts, fonts
 
 ### web-css-layout (Off)
 
-**Tier:** pro · **Grade:** B
+**Grade:** B
 
 **Use it for:** writing or reviewing stylesheets, fixing layout bugs, or replacing JavaScript layout code with CSS.
 
@@ -362,7 +362,7 @@ The agent reads the browser targets, lists the stylesheets and the JavaScript th
 
 ### web-ui-components (Off)
 
-**Tier:** pro · **Grade:** B
+**Grade:** B
 
 **Use it for:** building or reviewing UI components, overlays, animations or scroll effects.
 
@@ -375,7 +375,7 @@ The agent lists each interactive component and how it is built, then checks over
 
 ### web-app-platform (Off)
 
-**Tier:** pro · **Grade:** B
+**Grade:** B
 
 **Use it for:** making a site installable or offline-capable, moving it to a new origin, or fixing date, time or locale bugs.
 
@@ -388,7 +388,7 @@ The agent lists the manifest, service worker and caches, install UI, and every p
 
 ### web-built-in-ai (Off)
 
-**Tier:** essentials · **Grade:** C
+**Grade:** C
 
 **Use it for:** a feature that uses the browser's on-device AI, or a site being made usable by AI agents.
 
@@ -407,7 +407,7 @@ These skills check one technology. Use them only for projects that use it.
 
 ### stack-auditor (Off)
 
-**Tier:** pro · **Grade:** B
+**Grade:** B
 
 **Use it for:** configuration files, Docker files and compose files.
 
@@ -420,7 +420,7 @@ The agent checks the files for syntax errors, leaked secrets, port and environme
 
 ### trust-layer-validator (Off)
 
-**Tier:** pro · **Grade:** B
+**Grade:** B
 
 **Use it for:** decentralized identity code: credential schemas, JSON-LD contexts, agent-to-agent messages and protocol handlers.
 
@@ -433,7 +433,7 @@ The agent checks JSON-LD context references and schema structure, the shape of a
 
 ### cicd-pipeline-review
 
-**Tier:** pro · **Grade:** B+
+**Grade:** B+
 
 **Use it for:** pipeline files for GitHub Actions, GitLab CI, Jenkins, Azure Pipelines or CircleCI, before a pipeline or runner is enabled, or when one changes.
 
@@ -450,7 +450,7 @@ The agent checks permissions, secret exposure, untrusted input in scripts, pinni
 
 ### incident-postmortem (Off)
 
-**Tier:** essentials · **Grade:** C+
+**Grade:** C+
 
 **Use it for:** a blameless postmortem, written after an incident is contained.
 
@@ -471,7 +471,7 @@ These skills report whether evidence is present or missing. They do not certify 
 
 ### compliance-control-check (Off)
 
-**Tier:** essentials · **Grade:** C+
+**Grade:** C+
 
 **Use it for:** a readiness review against a control set your organization supplies.
 
@@ -486,7 +486,7 @@ The agent maps each control to the evidence it needs, searches the repository, a
 
 ### audit-evidence-collector (Off)
 
-**Tier:** essentials · **Grade:** C+
+**Grade:** C+
 
 **Use it for:** collecting change, review, pipeline and scan evidence for a fixed audit period.
 
@@ -499,7 +499,7 @@ The agent lists merges, pipeline runs and configuration history for the period, 
 
 ### license-attribution (Off)
 
-**Tier:** pro · **Grade:** B
+**Grade:** B
 
 **Use it for:** checking dependency licences against a policy before you ship, and drafting the NOTICE file.
 
@@ -516,7 +516,7 @@ The agent lists direct and indirect dependencies, classifies each licence, flags
 
 ### memory-manager
 
-**Tier:** pro · **Grade:** B
+**Grade:** B
 
 **Use it for:** remembering what was asked and answered in a project, so follow-up questions start from earlier conclusions.
 
@@ -538,7 +538,7 @@ Each recalled entry has a `stale` list. If the list is not empty, a file that th
 
 ### token-saver
 
-**Tier:** essentials · **Grade:** C+
+**Grade:** C+
 
 **Use it for:** shorter answers with no filler, no repeated code, and edits shown only as changed lines.
 

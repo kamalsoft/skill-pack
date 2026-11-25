@@ -163,7 +163,6 @@ code --install-extension skill-pack-2.1.0.vsix --force
 
 **Uninstall.**
 
-1. If you entered a licence key, run **RLM: Remove Licence Key** first, so it does not stay in VS Code's secret storage.
 2. Uninstall the extension, from a terminal or from the Extensions view (gear on **RLM Agent Skills** > **Uninstall**):
    ```bash
    code --uninstall-extension kamalsoft.skill-pack
@@ -181,8 +180,6 @@ Earlier builds were published as `kamalsoft.rlm-agent-skills` and `kamalsoft.vsc
 | Command | What it does |
 | --- | --- |
 | **RLM: Install Agent Skills** | Installs or updates the skills in the open project. Asks how helpers run, which agents and which skills. |
-| **RLM: Enter Licence Key** | Checks a key offline and stores it in VS Code's secret storage on this machine. Unlocks pro or premium skills in every project. |
-| **RLM: Remove Licence Key** | Deletes the stored key. Essentials skills keep working. |
 
 **Terminal:**
 
