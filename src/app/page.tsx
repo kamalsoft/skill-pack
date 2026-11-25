@@ -21,7 +21,7 @@ export default function Home() {
           <h2 id="browse-title">Browse by group</h2>
           <div className="cards">
             {groups.map((g) => (
-              <Link key={g.id} className="card group" href={`/marketplace/?group=${g.id}#browse`}>
+              <Link key={g.id} className="card group" href={`/marketplace/group/${g.id}/`}>
                 <b>{g.count}</b>
                 <h3>{g.name}</h3>
               </Link>
