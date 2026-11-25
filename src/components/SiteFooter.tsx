@@ -3,8 +3,9 @@ export default function SiteFooter() {
   return (
     <footer className="site-foot">
       <div className="foot-brand">
-        <b>Skill Atlas</b>
+        <b>Agent Skills Hub</b>
         <span>Every skill has a starting point. Find yours.</span>
+        <span>Open source under the MIT licence.</span>
       </div>
       <p className="disclaimer">
         <b>Usage disclaimer.</b> Grades are design grades and have not been validated against a model. Outputs and examples

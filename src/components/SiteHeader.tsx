@@ -56,7 +56,7 @@ export default function SiteHeader() {
     <>
       <header className="topbar">
         <Link className="brand" href="/" aria-label="Home">
-          <img src={`${BASE}/logo.svg`} alt="RLM Agent Skills" height={32} className="logo logo-light" />
+          <img src={`${BASE}/logo.svg`} alt="Agent Skills Hub" height={32} className="logo logo-light" />
           <img src={`${BASE}/logo-dark.svg`} alt="" aria-hidden="true" height={32} className="logo logo-dark" />
         </Link>
         <div className="top-tools">

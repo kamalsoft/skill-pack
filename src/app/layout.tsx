@@ -4,7 +4,7 @@ import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 
 export const metadata: Metadata = {
-  title: 'Skill Atlas',
+  title: 'Agent Skills Hub',
   description: 'Every skill has a starting point. Find yours.',
 };
 

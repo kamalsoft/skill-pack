@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import SiteFooter from '@/components/SiteFooter';
-import { groupCounts, groupOf, skills, tierCounts } from '@/lib/skills';
+import { groupCounts, groupOf, skills } from '@/lib/skills';
 
 const CRITERIA = [
   { weight: '35%', name: 'Support strength', text: 'Drives a correct, complete, checkable result.' },
@@ -20,21 +20,21 @@ const EXAMPLE = [
 const EXAMPLE_TOTAL = EXAMPLE.reduce((sum, row) => sum + row.points, 0);
 
 const GRADE_RANGES = [
-  { grade: 'A+', range: '4.60 to 5.00', tier: 'premium' },
-  { grade: 'A', range: '4.30 to 4.59', tier: 'premium' },
-  { grade: 'A-', range: '4.00 to 4.29', tier: 'premium' },
-  { grade: 'B+', range: '3.70 to 3.99', tier: 'pro' },
-  { grade: 'B', range: '3.40 to 3.69', tier: 'pro' },
-  { grade: 'B-', range: '3.10 to 3.39', tier: 'pro' },
-  { grade: 'C+', range: '2.80 to 3.09', tier: 'essentials' },
-  { grade: 'C', range: '2.50 to 2.79', tier: 'essentials' },
-  { grade: 'D', range: 'below 2.50', tier: 'essentials' },
+  { grade: 'A+', range: '4.60 to 5.00', band: 'a' },
+  { grade: 'A', range: '4.30 to 4.59', band: 'a' },
+  { grade: 'A-', range: '4.00 to 4.29', band: 'a' },
+  { grade: 'B+', range: '3.70 to 3.99', band: 'b' },
+  { grade: 'B', range: '3.40 to 3.69', band: 'b' },
+  { grade: 'B-', range: '3.10 to 3.39', band: 'b' },
+  { grade: 'C+', range: '2.80 to 3.09', band: 'c' },
+  { grade: 'C', range: '2.50 to 2.79', band: 'c' },
+  { grade: 'D', range: 'below 2.50', band: 'c' },
 ];
 
 const BANDS = [
-  { letters: 'A+ · A · A-', tier: 'premium', range: 'Score 4.00 to 5.00', text: 'Essential, core or strong: high value with a strong method.' },
-  { letters: 'B+ · B · B-', tier: 'pro', range: 'Score 3.10 to 3.99', text: 'Valuable for many projects, or vital for some.' },
-  { letters: 'C+ · C · D', tier: 'essentials', range: 'Score below 3.10', text: 'Situational, narrow or early. Installs without a key.' },
+  { letters: 'A+ · A · A-', band: 'a', range: 'Score 4.00 to 5.00', text: 'Essential, core or strong: high value with a strong method.' },
+  { letters: 'B+ · B · B-', band: 'b', range: 'Score 3.10 to 3.99', text: 'Valuable for many projects, or vital for some.' },
+  { letters: 'C+ · C · D', band: 'c', range: 'Score below 3.10', text: 'Situational, narrow or early. Useful for specific cases.' },
 ];
 
 /** Groups a letter grade into the three bands the chart shows. */
@@ -47,21 +47,19 @@ function band(grade: string | null): 'A' | 'B' | 'C' | null {
 
 export default function Grades() {
   const groups = groupCounts();
-  const tiers = tierCounts();
-  const total = skills.length;
+    const total = skills.length;
 
   return (
     <>
       <main className="page">
-        <p className="eyebrow">Grades and tiers</p>
+        <p className="eyebrow">Grades</p>
         <h1>How the skills are graded</h1>
         <p className="lede">
-          Every skill is scored 1 to 5 on five criteria. The weighted sum gives a score out of 5, the score gives the grade, and the
-          grade sets the tier. The tier never affects the grade.
+          Every skill is scored 1 to 5 on five criteria. The weighted sum gives a score out of 5, and the score gives the grade.
         </p>
         <p className="note">
           These are design grades: no skill has yet been run against a model with measured results. The reference project is a team
-          that builds and runs a commercial web application, with a front end, APIs, a database, third-party dependencies and CI.
+          that builds and runs a production web application, with a front end, APIs, a database, third-party dependencies and CI.
         </p>
 
         <section className="block" aria-labelledby="criteria">
@@ -85,7 +83,7 @@ export default function Grades() {
             <li><b>Score each criterion from 1 to 5.</b> 5 means the criterion is fully met, 3 means partly, 1 means not met.</li>
             <li><b>Multiply each score by its weight.</b> Support strength counts 35%, importance 20%, severity 20%, usage 15% and presence 10%.</li>
             <li><b>Add the five results.</b> The total is the score, out of 5, to two decimal places.</li>
-            <li><b>Find the grade band.</b> The score sets the grade, and the grade sets the tier.</li>
+            <li><b>Find the grade.</b> The score sets the grade band.</li>
           </ol>
 
           <h3 className="sub">Worked example: rlm-security-audit</h3>
@@ -113,27 +111,25 @@ export default function Grades() {
           <h3 className="sub">Score to grade</h3>
           <table className="plain">
             <thead>
-              <tr><th scope="col">Score</th><th scope="col">Grade</th><th scope="col">Tier</th></tr>
+              <tr><th scope="col">Score</th><th scope="col">Score</th><th scope="col">Grade</th></tr>
             </thead>
             <tbody>
               {GRADE_RANGES.map((r) => (
                 <tr key={r.grade}>
                   <td>{r.range}</td>
                   <td><b>{r.grade}</b></td>
-                  <td><span className={`tier t-${r.tier}`}>{r.tier}</span></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </section>
 
-        <section className="block" aria-labelledby="tiers">
-          <h2 id="tiers">Grade bands and tiers</h2>
+        <section className="block" aria-labelledby="bands">
+          <h2 id="bands">Grade bands</h2>
           <div className="band-grid">
             {BANDS.map((b) => (
-              <div key={b.letters} className={`band t-${b.tier}`}>
+              <div key={b.letters} className={`band t-${b.band}`}>
                 <b>{b.letters}</b>
-                <span className="band-tier">{b.tier}</span>
                 <span className="band-range">{b.range}</span>
                 <p>{b.text}</p>
               </div>
@@ -146,7 +142,7 @@ export default function Grades() {
           <p className="section-note">How the {total} skills spread across the groups, by grade band.</p>
           <div className="bars">
             {groups.map((g) => {
-              const inGroup = skills.filter((s) => s.grade && groupOf(s.family) === g.id);
+              const inGroup = skills.filter((s) => s.grade && s.group === g.id);
               const counts = { A: 0, B: 0, C: 0 } as Record<'A' | 'B' | 'C', number>;
               for (const s of inGroup) {
                 const b = band(s.grade);
@@ -174,10 +170,13 @@ export default function Grades() {
         </section>
 
         <section className="block" aria-labelledby="counts">
-          <h2 id="counts">Tier counts</h2>
+          <h2 id="counts">Grade counts</h2>
           <div className="strip">
-            {tiers.map((t) => (
-              <div key={t.tier}><b>{t.count}</b><span>{t.tier}</span></div>
+            {BANDS.map((b) => (
+              <div key={b.band}>
+                <b>{skills.filter((s) => s.grade && band(s.grade) === band(b.letters.split(' ')[0])).length}</b>
+                <span>{b.letters}</span>
+              </div>
             ))}
           </div>
           <p className="note">

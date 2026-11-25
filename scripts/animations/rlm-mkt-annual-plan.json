@@ -119,14 +119,14 @@
         "fix": "Reconcile the plan spend"
       }
     ],
-    "notChecked": "Market forecasts; commercial strategy beyond the notes given."
+    "notChecked": "Market forecasts; strategy beyond the notes given."
   },
-  "example": "Illustrative example: the items and results are made up, not real output.\nSummary: 3 findings (2 medium, 1 low).\n[medium] plan-digital.md:12  Target with no baseline from last year.\n       Fix: Record last year's result as the baseline.\n[medium] plan-social.md:19  Channel with no results behind it.\n       Fix: Show the results or cut the channel.\n[low] plan-spend.csv:26  Plan spend that does not match the total.\n       Fix: Reconcile the plan spend.\nNot checked: Market forecasts; commercial strategy beyond the notes given.",
+  "example": "Illustrative example: the items and results are made up, not real output.\nSummary: 3 findings (2 medium, 1 low).\n[medium] plan-digital.md:12  Target with no baseline from last year.\n       Fix: Record last year's result as the baseline.\n[medium] plan-social.md:19  Channel with no results behind it.\n       Fix: Show the results or cut the channel.\n[low] plan-spend.csv:26  Plan spend that does not match the total.\n       Fix: Reconcile the plan spend.\nNot checked: Market forecasts; strategy beyond the notes given.",
   "pros": [
     "Checks a target with no baseline from last year; a channel in the plan with no results behind it; a campaign with no owner or no measure; plan spend that does not match the budget figure."
   ],
   "cons": [
-    "Not checked: Market forecasts; commercial strategy beyond the notes given."
+    "Not checked: Market forecasts; strategy beyond the notes given."
   ],
   "input": "The records for this review, as text or CSV",
   "output": "A draft report: findings with location, fix and a not-checked list",

@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '@/components/icons';
-import { GROUPS, groupName, groupOf, type Skill } from '@/lib/skills';
+import { GROUPS, groupName, type Skill } from '@/lib/skills';
 
 const SAVED_KEY = 'skill-atlas-saved';
-const TIERS = ['premium', 'pro', 'essentials'] as const;
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const JSZIP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
 const BANDS = ['A', 'B', 'C', 'D'];
 const GRADE_RANK: Record<string, number> = { 'A+': 0, A: 1, 'A-': 2, 'B+': 3, B: 4, 'B-': 5, 'C+': 6, C: 7, D: 8 };
 const CARD_MIN = 250;
@@ -35,10 +36,29 @@ function writeSaved(saved: Set<string>) {
 
 const gradeOf = (s: Skill) => GRADE_RANK[s.grade ?? ''] ?? 99;
 
+type JSZipLike = new () => {
+  file(name: string, data: Uint8Array): void;
+  generateAsync(opts: { type: 'blob'; compression: 'DEFLATE' }): Promise<Blob>;
+};
+type JSZipReader = { files: Record<string, { dir: boolean; async(type: 'uint8array'): Promise<Uint8Array> }> };
+type JSZipStatic = JSZipLike & { loadAsync(data: ArrayBuffer): Promise<JSZipReader> };
+
+/** JSZip is loaded from cdnjs the first time a bulk download is made. */
+function loadJSZip(): Promise<JSZipStatic> {
+  const w = window as unknown as { JSZip?: JSZipStatic };
+  if (w.JSZip) return Promise.resolve(w.JSZip);
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = JSZIP_URL;
+    script.onload = () => (w.JSZip ? resolve(w.JSZip) : reject(new Error('JSZip is missing')));
+    script.onerror = () => reject(new Error('JSZip did not load'));
+    document.head.appendChild(script);
+  });
+}
+
 export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
   const [q, setQ] = useState('');
   const [group, setGroup] = useState('all');
-  const [tier, setTier] = useState('all');
   const [band, setBand] = useState('all');
   const [walkOnly, setWalkOnly] = useState(false);
   const [helperOnly, setHelperOnly] = useState(false);
@@ -46,6 +66,9 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
   const [sort, setSort] = useState('grade');
   const [view, setView] = useState<'grid' | 'table'>('grid');
   const [saved, setSaved] = useState<Set<string>>(new Set());
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
   const [cols, setCols] = useState(3);
   const [viewport, setViewport] = useState(600);
   const [scrollTop, setScrollTop] = useState(0);
@@ -71,6 +94,46 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
     return () => observer.disconnect();
   }, []);
 
+  function togglePick(id: string) {
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  /** Bulk download: the picked skills' folders are merged into one zip, keeping each folder name. */
+  async function downloadSelected() {
+    const ids = [...picked];
+    if (ids.length === 0) return;
+    setBusy(true);
+    setNote('');
+    try {
+      const JSZip = await loadJSZip();
+      const out = new JSZip();
+      for (const id of ids) {
+        const res = await fetch(`${BASE}/downloads/${id}.zip`);
+        if (!res.ok) throw new Error(`Could not fetch ${id}`);
+        const zip = await JSZip.loadAsync(await res.arrayBuffer());
+        for (const name of Object.keys(zip.files)) {
+          const entry = zip.files[name];
+          if (!entry.dir) out.file(name, await entry.async('uint8array'));
+        }
+      }
+      const blob = await out.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `rlm-skills-${ids.length}.zip`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    } catch (err) {
+      setNote(err instanceof Error ? err.message : 'The download failed.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function toggleSaved(id: string) {
     setSaved((prev) => {
       const next = new Set(prev);
@@ -85,9 +148,8 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
     const term = q.trim().toLowerCase();
     const filtered = skills.filter(
       (s) =>
-        (group === 'all' || groupOf(s.family) === group) &&
-        (tier === 'all' || s.tier === tier) &&
-        (band === 'all' || (s.grade ?? '').startsWith(band)) &&
+        (group === 'all' || s.group === group) &&
+                (band === 'all' || (s.grade ?? '').startsWith(band)) &&
         (!walkOnly || s.walkthrough) &&
         (!helperOnly || s.helperScripts > 0) &&
         (!savedOnly || saved.has(s.id)) &&
@@ -97,10 +159,9 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
       grade: (a, b) => gradeOf(a) - gradeOf(b) || Number(b.score ?? 0) - Number(a.score ?? 0),
       name: (a, b) => a.id.localeCompare(b.id),
       family: (a, b) => a.family.localeCompare(b.family),
-      tier: (a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier),
     };
     return [...filtered].sort(compare[sort]);
-  }, [skills, q, group, tier, band, walkOnly, helperOnly, savedOnly, saved, sort]);
+  }, [skills, q, group, band, walkOnly, helperOnly, savedOnly, saved, sort]);
 
   // A new result set replays the entrance animation; scrolling within the same set does not.
   useEffect(() => {
@@ -135,15 +196,6 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
 
       <div className="filters">
         <label>
-          Tier
-          <select value={tier} onChange={(e) => setTier(e.target.value)}>
-            <option value="all">All tiers</option>
-            {TIERS.map((t) => (
-              <option key={t} value={t}>{t}</option>
-            ))}
-          </select>
-        </label>
-        <label>
           Grade
           <select value={band} onChange={(e) => setBand(e.target.value)}>
             <option value="all">All grades</option>
@@ -158,7 +210,6 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
             <option value="grade">Grade (best first)</option>
             <option value="name">Name (A to Z)</option>
             <option value="family">Family</option>
-            <option value="tier">Tier</option>
           </select>
         </label>
         <label className="check">
@@ -174,8 +225,11 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
 
       <div className="list-bar">
         <p className="count-note" aria-live="polite">
-          {list.length} skills
+          {list.length} skills{note ? ` · ${note}` : ''}
         </p>
+        <button type="button" className="bulk" disabled={picked.size === 0 || busy} onClick={downloadSelected}>
+          {busy ? 'Preparing…' : `Download selected (${picked.size})`}
+        </button>
         <div className="view-icons" role="group" aria-label="View">
           <button type="button" title="Cards" aria-label="Cards" aria-pressed={view === 'grid'} onClick={() => setView('grid')}>
             <Icon name="grid" size={18} />
@@ -194,11 +248,11 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
           <div className="v-head" role="row">
             <span role="columnheader">Skill</span>
             <span role="columnheader">Group</span>
-            <span role="columnheader">Tier</span>
             <span role="columnheader">Grade</span>
             <span role="columnheader">Steps</span>
             <span role="columnheader">Scripts</span>
             <span role="columnheader">Saved</span>
+            <span role="columnheader">Download</span>
           </div>
         )}
         <div className="v-inner" style={{ height: totalHeight }} role={view === 'table' ? 'rowgroup' : undefined}>
@@ -218,6 +272,9 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
                       <article key={s.id} className="m-card">
                         <div className="m-top">
                           <span className="gchip" aria-label={`Grade ${s.grade ?? 'not graded'}`}>{s.grade ?? '—'}</span>
+                          <span className="m-acts">
+                          <label className="pick"><input type="checkbox" checked={picked.has(s.id)} onChange={() => togglePick(s.id)} aria-label={`Select ${s.id}`} /></label>
+                          <a className="dl-link" href={`${BASE}/downloads/${s.id}.zip`} download={`${s.id}.zip`}>.zip</a>
                           <button
                             type="button"
                             className={saved.has(s.id) ? 'save on' : 'save'}
@@ -226,12 +283,12 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
                           >
                             {saved.has(s.id) ? 'Saved' : 'Save'}
                           </button>
+                          </span>
                         </div>
                         <Link href={`/marketplace/${s.id}/`} className="m-title">{s.goal}</Link>
                         <span className="m-id">{s.id}</span>
                         <div className="m-meta">
-                          <span className={`tier t-${s.tier}`}>{s.tier}</span>
-                          <span>{groupName(s.family)}</span>
+                          <span>{groupName(s)}</span>
                         </div>
                         <div className="m-stats">
                           <span>{s.steps} steps</span>
@@ -258,8 +315,7 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
                   <Link href={`/marketplace/${s.id}/`}>{s.goal}</Link>
                   <span className="m-id">{s.id}</span>
                 </span>
-                <span role="cell">{groupName(s.family)}</span>
-                <span role="cell"><span className={`tier t-${s.tier}`}>{s.tier}</span></span>
+                <span role="cell">{groupName(s)}</span>
                 <span role="cell">{s.grade ?? '—'}</span>
                 <span role="cell">{s.steps}</span>
                 <span role="cell">{s.helperScripts}</span>
@@ -267,6 +323,10 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
                   <button type="button" className={saved.has(s.id) ? 'save on' : 'save'} aria-pressed={saved.has(s.id)} onClick={() => toggleSaved(s.id)}>
                     {saved.has(s.id) ? 'Saved' : 'Save'}
                   </button>
+                </span>
+                <span role="cell" className="m-acts">
+                  <label className="pick"><input type="checkbox" checked={picked.has(s.id)} onChange={() => togglePick(s.id)} aria-label={`Select ${s.id}`} /></label>
+                  <a className="dl-link" href={`${BASE}/downloads/${s.id}.zip`} download={`${s.id}.zip`}>.zip</a>
                 </span>
               </div>
             );

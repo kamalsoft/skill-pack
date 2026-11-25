@@ -4,7 +4,6 @@ import SiteFooter from '@/components/SiteFooter';
 const GOALS: { question: string; ids: string[] }[] = [
   { question: 'Is this safe? Is this change correct?', ids: ['rlm-security-audit', 'rlm-threat-model', 'rlm-code-review'] },
   { question: 'Is this too big to read in one go?', ids: ['rlm-security-audit', 'rlm-performance-review', 'rlm-test-gap-analysis'] },
-  { question: 'What did we decide before?', ids: ['memory-manager'] },
   { question: 'Is this about one technology we use?', ids: ['rlm-stack-auditor', 'rlm-trust-layer-validator', 'rlm-cicd-pipeline-review'] },
   { question: 'Do we meet a control or licence policy?', ids: ['rlm-compliance-control-check', 'rlm-license-attribution'] },
   { question: 'Is this front end secure, fast, accessible and easy to use?', ids: ['rlm-web-client-security', 'rlm-web-performance', 'rlm-accessibility-audit', 'rlm-browser-extension-review'] },

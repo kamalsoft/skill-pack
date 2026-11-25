@@ -6,13 +6,8 @@ export default function About() {
       <main className="page">
         <p className="eyebrow">About</p>
         <h1>About the author</h1>
-        <p className="lede">Skill Atlas is part of RLM Agent Skills, built and maintained by Kamalesh (kamalsoft). Licence: MIT. Copyright (c) 2026 kamalsoft.</p>
+        <p className="lede">Agent Skills Hub is an open-source collection of skills for software engineers who work with coding agents. It is built and maintained by Kamalesh (kamalsoft), and it is shared under the MIT licence. Copyright (c) 2026 kamalsoft.</p>
 
-        <section className="block">
-          <ul className="link-list">
-            <li><a href="https://cloudcompass-five.vercel.app/" rel="noopener noreferrer" target="_blank">CloudCompass demo: a live demo of another project by Kamalesh</a></li>
-          </ul>
-        </section>
       </main>
       <SiteFooter />
     </>

@@ -23,7 +23,7 @@ export default function Marketplace() {
         <section className="market-hero">
           <p className="eyebrow">Marketplace · {skills.length} skills</p>
           <h1>Every skill has a starting point. Find yours.</h1>
-          <p className="lede">Browse the skills by group, tier and grade. Open a skill to see its steps, an example output and its folder.</p>
+          <p className="lede">Browse the skills by group and grade. Open a skill to see its steps, an example output and its folder.</p>
         </section>
 
         <nav className="subtabs" aria-label="Marketplace sections">
