@@ -15,7 +15,7 @@ const LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: '/grades/', label: 'Grades', icon: 'grades' },
   { href: '/', label: 'Home', icon: 'home' },
   { href: '/diagrams/', label: 'Diagrams', icon: 'diagrams' },
-  { href: '/advisor/', label: 'Skill Advisor', icon: 'install' },
+  { href: '/advisor/', label: 'Skill Advisor', icon: 'advisor' },
   { href: '/faq/', label: 'FAQ', icon: 'faq' },
   { href: '/about/', label: 'About', icon: 'about' },
 ];

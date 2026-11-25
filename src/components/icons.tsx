@@ -10,6 +10,7 @@ const PATHS: Record<string, ReactNode> = {
   grades: (<><path d="M4 20V11M10 20V5M16 20v-8M3 20h18" /></>),
   diagrams: (<><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></>),
   install: (<><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></>),
+  advisor: (<><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2" /></>),
   faq: (<><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01" /></>),
   about: (<><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></>),
   sun: (<><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>),
