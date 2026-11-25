@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '@/components/icons';
-import { GROUPS, groupName, staffPicks, type Skill } from '@/lib/skills';
+import { GROUPS, groupName, type Skill } from '@/lib/skills';
 
 const SAVED_KEY = 'skill-atlas-saved';
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -32,16 +32,6 @@ function writeSaved(saved: Set<string>) {
   } catch {
     /* storage unavailable */
   }
-}
-
-function PickCard({ s }: { s: Skill }) {
-  return (
-    <Link href={`/marketplace/${s.id}/`} className="m-card staff">
-      <span className="gchip" aria-label={`Grade ${s.grade ?? 'not graded'}`}>{s.grade ?? '—'}</span>
-      <span className="m-title">{s.goal}</span>
-      <span className="m-id">{s.id}</span>
-    </Link>
-  );
 }
 
 const gradeOf = (s: Skill) => GRADE_RANK[s.grade ?? ''] ?? 99;
@@ -186,24 +176,8 @@ export default function MarketplaceBrowser({ skills }: { skills: Skill[] }) {
   const visibleRows: number[] = [];
   for (let i = firstRow; i <= lastRow; i++) visibleRows.push(i);
 
-  // Staff picks follow the group filter: every group when none is chosen, otherwise only the chosen group.
-  const pickGroups = group === 'all' ? GROUPS : GROUPS.filter((g) => g.id === group);
   return (
     <div id="browse" className="browser">
-      <section id="picks" className="picks" aria-labelledby="picks-title">
-        <h2 id="picks-title">Staff picks</h2>
-        <p className="section-note">The highest-graded skills in {group === 'all' ? 'each group' : 'this group'}.</p>
-        {pickGroups.map((g) => (
-          <div key={g.id} className="pick-row">
-            <h3>{g.name}</h3>
-            <div className="pick-grid">
-              {staffPicks(g.id).map((s) => (
-                <PickCard key={s.id} s={s} />
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
       <div className="toolbar">
         <label className="search">
           <span className="sr-only">Search skills</span>

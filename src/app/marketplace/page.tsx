@@ -19,7 +19,6 @@ export default function Marketplace() {
         <nav className="subtabs" aria-label="Marketplace sections">
           <a href="#browse">Skills</a>
           <a href="#groups">Groups</a>
-          <a href="#picks">Staff picks</a>
         </nav>
 
         <section id="groups" className="market-section" aria-labelledby="groups-title">
