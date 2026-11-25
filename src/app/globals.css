@@ -421,3 +421,8 @@ a.download:hover { filter: brightness(1.08); }
 
 /* Headings take the brand heading colour; fills use --fill so text links keep --accent. */
 h1, h2, h3 { color: var(--heading); }
+
+/* Staff picks: cards in the browser, filtered with the group. */
+.picks { margin: 8px 0 22px; }
+.picks h2 { font-size: 18px; margin: 0 0 4px; }
+.m-card.staff { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; color: var(--ink); text-decoration: none; }

@@ -4,7 +4,6 @@ import CopyButton from '@/components/CopyButton';
 import SiteFooter from '@/components/SiteFooter';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-const REPO = 'https://github.com/kamalsoft/skill-pack';
 
 /** The newest skill-pack-X.Y.Z.vsix in the binary folder, read at build time. */
 function latestVsix(): string {
@@ -17,7 +16,7 @@ function latestVsix(): string {
   return found[found.length - 1].name;
 }
 const VSIX = latestVsix();
-const VSIX_URL = `${REPO}/raw/main/binary/${VSIX}`;
+const VSIX_URL = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/${VSIX}`;
 const INSTALL_CMD = `code --install-extension ${VSIX}`;
 const UPDATE_CMD = `code --install-extension ${VSIX} --force`;
 
@@ -118,7 +117,7 @@ export default function Install() {
 
         <section className="block" aria-labelledby="update">
           <h2 id="update">Update the extension</h2>
-          <p>Download the newer .vsix from the binary folder of the repository and install it over the old one.</p>
+          <p>Download the newer .vsix from this page and install it over the old one.</p>
           <div className="cmd"><code>{UPDATE_CMD}</code><CopyButton value={UPDATE_CMD} /></div>
           <p>Then run <b>RLM: Install Agent Skills</b> again in each project, to refresh its skills. Files you have edited are left alone.</p>
         </section>
