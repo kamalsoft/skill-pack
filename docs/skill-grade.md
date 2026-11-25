@@ -234,6 +234,26 @@ Distribution: A+ 3, A 5, A- 3, B+ 7, B 8, B- 0, C+ 5, C 2, D 0.
 | 185 | `rlm-shell-script-review` | Shell script review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
 | 186 | `rlm-sql-review` | SQL review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
 | 187 | `rlm-lua-review` | Lua review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 100 | `rlm-token-context-review` | Context size review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 101 | `rlm-prompt-length-review` | Prompt length review | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 102 | `rlm-token-cost-review` | Token cost review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 103 | `rlm-prompt-caching-review` | Prompt caching review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 104 | `rlm-output-length-review` | Output length review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 105 | `rlm-memory-design-review` | Agent memory design review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 106 | `rlm-memory-recall-review` | Memory recall accuracy review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 107 | `rlm-memory-retention-review` | Agent memory retention review | 4 | 4 | 4 | 2 | 4 | 3.70 | **B+** |
+| 108 | `rlm-memory-privacy-review` | Agent memory privacy review | 5 | 4 | 4 | 3 | 4 | 4.20 | **A-** |
+| 109 | `rlm-memory-write-policy-review` | Agent memory write policy review | 5 | 4 | 4 | 3 | 4 | 4.20 | **A-** |
+| 110 | `rlm-data-quality-review` | Data quality checks review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 111 | `rlm-schema-review` | Data schema review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 112 | `rlm-data-contract-review` | Data contract review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 113 | `rlm-pipeline-idempotency-review` | Pipeline idempotency review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 114 | `rlm-etl-review` | ETL review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 115 | `rlm-migration-data-check` | Migration data check | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 116 | `rlm-data-lineage-review` | Data lineage review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 117 | `rlm-dataset-pii-check` | Dataset personal data check | 4 | 4 | 4 | 2 | 3 | 3.60 | **B** |
+| 118 | `rlm-analytics-event-review` | Analytics event review | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
+| 119 | `rlm-data-retention-check` | Data retention check | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
 
 ## Reasoning per skill
 

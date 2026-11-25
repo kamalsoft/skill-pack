@@ -31,6 +31,7 @@ export default async function SkillDetail({ params }: { params: Promise<{ id: st
         <Link href={`/marketplace/group/${skill.group}/`}>{groupName(skill)}</Link>
         <span aria-hidden="true"> / </span>
         <span>{skill.id}</span>
+        <Link className="back-advisor" href="/advisor/">&larr; Back to Skill Advisor</Link>
       </nav>
 
       <div className="detail-head">

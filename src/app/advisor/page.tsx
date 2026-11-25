@@ -9,17 +9,10 @@ export default function SkillAdvisor() {
     <>
       <main className="page wide">
         <p className="eyebrow">Skill Advisor</p>
-        <h1>Pick the skills your project needs</h1>
-        <p className="lede">Choose an area, or browse single skills. Then get your skills as one zip and add them to your project.</p>
-
-        <ol className="steps plain-steps">
-          <li><b>Choose</b> the areas or skills you need.</li>
-          <li><b>Get my skills</b> to receive one zip.</li>
-          <li><b>Unzip</b> it at your project root. Each skill goes to <code>.github/skills/</code>.</li>
-        </ol>
-        <p className="note">Unzipping overwrites skill files with the same name, so copy any skill you have edited first.</p>
-
+        <h1>Find the right skills in a few clicks</h1>
+        <p className="lede">Search for a task, or pick a category. Tick what you need, then get your skills as one zip.</p>
         <Advisor skills={list} />
+        <p className="note">Unzip the zip at your project root. Each skill goes to <code>.github/skills/</code>. Unzipping overwrites skill files with the same name, so copy any skill you have edited first.</p>
       </main>
       <SiteFooter />
     </>

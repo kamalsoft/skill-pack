@@ -494,3 +494,65 @@ h1, h2, h3 { color: var(--heading); }
 .advisor-list .search { margin: 0 0 6px; max-width: none; }
 .add-to-list { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 14px 0 0; }
 @media (max-width: 900px) { .advisor-layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* Skill Advisor wizard: search first, then categories as tiles. */
+.search.big input { font-size: 17px; padding: 14px 16px; }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
+.topic-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; cursor: pointer; }
+.topic-tile b { font-size: 15px; }
+.topic-tile span:not(.count) { font-size: 13px; color: var(--muted); }
+.topic-tile:hover { border-color: var(--accent); }
+.topic-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; flex-wrap: wrap; }
+.topic-head h3 { font-size: 16px; margin: 0; }
+
+/* Skill Advisor: accent per category, click-to-preview rows, and the preview panel. */
+.topic-tile { position: relative; overflow: hidden; }
+.topic-tile .tile-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent); }
+.topic-tile:hover { border-color: var(--accent); box-shadow: 0 8px 22px -14px var(--accent); }
+.topic-tile b { color: var(--ink); }
+.topic-head { border-left: 4px solid var(--accent); padding-left: 10px; }
+.kit-list li { --accent: #1d4ed8; }
+.kit-list li.on { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.kit-list li .row-goal { all: unset; cursor: pointer; display: flex; flex-direction: column; min-width: 0; }
+.kit-list li .row-goal:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.kit-list li .kit-goal { font-size: 14.5px; }
+.kit-list li:not(.on) .row-goal:hover .kit-goal { color: var(--accent); }
+.advisor-side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 84px; align-self: start; }
+.preview { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--accent) 60%, transparent); overflow: hidden; position: relative; animation: fade-in 0.3s ease both; }
+.preview::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 35%, transparent)); }
+.preview-head { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; margin-top: 4px; }
+.preview-head h3 { font-size: 15px; line-height: 1.35; margin: 2px 0 4px; }
+.preview-area { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.preview-id { font: 11.5px "IBM Plex Mono", monospace; color: var(--muted); }
+.grade-ring { display: block; }
+.ring-letter { font: 700 24px "IBM Plex Sans", sans-serif; fill: var(--ink); }
+.ring-score { font: 11px "IBM Plex Mono", monospace; fill: var(--muted); }
+.preview-meta { font-size: 12.5px; color: var(--muted); margin: 12px 0 8px; }
+.timeline { list-style: none; padding: 0; margin: 0; max-height: 46vh; overflow: auto; position: relative; }
+.timeline li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding-bottom: 12px; position: relative; }
+.timeline li:not(:last-child)::before { content: ""; position: absolute; left: 12px; top: 26px; bottom: 0; width: 2px; background: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.timeline .dot { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 12px "IBM Plex Sans", sans-serif; }
+.timeline b { font-size: 13.5px; }
+.timeline p { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+.preview-actions { display: flex; gap: 12px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.preview-actions .bulk { flex: 1; }
+.bulk.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.preview-empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 16px; padding: 20px; }
+@media (max-width: 900px) { .advisor-side { position: static; } }
+.kit-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.kit-list li > input { margin: 0; }
+.back-advisor { margin-left: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.back-advisor:hover { text-decoration: underline; }
+
+/* Selections bar: sticky under the header, so the chosen skills stay in view while the page scrolls. */
+.my-bar { position: sticky; top: 64px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 10px 0 0; box-shadow: 0 10px 26px -18px rgba(16, 24, 40, .35); }
+.my-count { font-size: 14px; color: var(--heading); white-space: nowrap; }
+.my-chips { list-style: none; padding: 0; margin: 0; display: flex; gap: 6px; flex: 1 1 260px; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+.my-chips li { display: inline-flex; align-items: center; gap: 4px; flex: none; font: 12px "IBM Plex Mono", monospace; background: var(--chip); border-radius: 999px; padding: 3px 4px 3px 10px; }
+.my-chips button { font: inherit; font-size: 14px; line-height: 1; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 0 4px; }
+.my-chips button:hover { color: var(--ink); }
+.my-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.my-actions .bulk { white-space: nowrap; }
+.my-note { flex-basis: 100%; margin: 0; }
+.advisor-side { top: 150px; }
+@media (max-width: 900px) { .my-bar { top: 60px; } .my-chips { flex-basis: 100%; order: 3; } }
