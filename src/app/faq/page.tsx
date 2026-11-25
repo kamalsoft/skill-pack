@@ -2,24 +2,40 @@ import SiteFooter from '@/components/SiteFooter';
 
 const QUESTIONS: { q: string; a: string }[] = [
   {
-    q: 'Does it need an API key?',
-    a: 'No model API key. The extension makes no model calls. The agent you use sends the code it reads to its own model provider, under your own subscription.',
+    q: 'What is Agent Skills Hub?',
+    a: 'An open-source collection of skills for software engineers who work with coding agents. Each skill is a folder with a SKILL.md file that tells the agent what to check, in what order, and what to report.',
   },
   {
-    q: 'Does it change my code?',
-    a: 'It writes skill files into the agent folders in your project. It never deletes anything, and files you have edited are left alone.',
+    q: 'Do I need an API key or a licence key?',
+    a: 'No. The skills make no model calls and need no key. The agent you use sends the code it reads to its own model provider, under your own subscription.',
   },
   {
-    q: 'Where is memory stored?',
-    a: 'In .agent-memory/graph.json in the project. Add .agent-memory/ to .gitignore if the project uses git.',
+    q: 'How do I get the skills?',
+    a: 'Open the Skill Advisor, choose the areas or skills you need, and select Get my skills. You receive one zip. A single skill can also be fetched from its own page, as a zip named after the skill.',
   },
   {
-    q: 'Why is Portable Python listed but not working?',
-    a: 'It is listed in the install picker, but the standard package does not include the interpreter, because it adds about 22 MB. Choose Python 3, Node.js, or instructions only.',
+    q: 'Where do the skills go in my project?',
+    a: 'Unzip at the project root, so each skill lands in .github/skills/<skill>/. GitHub Copilot reads them from there. Other agents read their own folder, for example .claude/skills for Claude Code.',
   },
   {
-    q: 'Is it on the Marketplace?',
-    a: 'Not yet. Install it from the .vsix file.',
+    q: 'Does unzipping change my code?',
+    a: 'It only writes skill folders. It overwrites any file with the same name, so keep a copy of a skill you have edited before you unzip a newer version over it.',
+  },
+  {
+    q: 'How do I update a skill?',
+    a: 'Get the newer zip and unzip it over the old one. Your edits to the replaced files are lost, so apply them again afterwards.',
+  },
+  {
+    q: 'Do the skills run code?',
+    a: 'Some skills include helper scripts, such as a Python file that splits a large folder into chunks. The agent runs them on your machine when a skill asks for them. Read a script before you let an agent run it.',
+  },
+  {
+    q: 'How are the grades decided?',
+    a: 'Each skill is scored 1 to 5 on five criteria, and the weighted score sets its grade. The grades are design grades, not measured results. The Grades page shows the criteria and the worked example.',
+  },
+  {
+    q: 'Does the site collect my data?',
+    a: 'The site serves static files. It never receives your code, and your skill selections are not sent anywhere. The hosting service keeps its usual request logs.',
   },
 ];
 

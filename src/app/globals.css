@@ -426,3 +426,71 @@ h1, h2, h3 { color: var(--heading); }
 .picks { margin: 8px 0 22px; }
 .picks h2 { font-size: 18px; margin: 0 0 4px; }
 .m-card.staff { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; color: var(--ink); text-decoration: none; }
+
+/* Skill Kit, group pages and the marketplace landing: plain lists, no virtual scrolling. */
+.kit-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
+.kit-bar .search { flex: 1 1 260px; }
+.kit-bar .note { margin: 0; flex-basis: 100%; }
+.kit-group { margin-top: 18px; }
+.kit-group h2 { font-size: 16px; margin: 0 0 6px; }
+.count { font-size: 13px; color: var(--muted); font-weight: 500; }
+.kit-list, .plain-list { list-style: none; padding: 0; margin: 0; }
+.kit-list li label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.plain-list li a { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.plain-list li a:hover, .kit-list li label:hover { background: var(--surface); }
+.kit-goal, .goal { font-size: 14.5px; }
+.kit-id, .m-id { font: 12px "IBM Plex Mono", monospace; color: var(--muted); }
+.kit-grade, .gr { font-weight: 600; color: var(--accent); }
+.group-list .search { max-width: 520px; margin: 0 0 8px; }
+.group-list .note { margin: 4px 0 8px; }
+.group-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 18px; }
+.group-tile { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
+.group-tile b { font-size: 24px; color: var(--accent); }
+.group-tile:hover { border-color: var(--accent); }
+@media (max-width: 720px) { .kit-list li label { grid-template-columns: auto minmax(0, 1fr) auto; } .kit-list .kit-id { display: none; } .plain-list li a { grid-template-columns: 40px minmax(0, 1fr); } .plain-list .m-id { display: none; } }
+.page .crumbs { max-width: none; margin: 0 0 6px; padding: 0; }
+
+/* Marketplace search: one row of search and grade band, results as a short list. */
+.market-search { margin: 18px 0 8px; }
+.filter-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.filter-row .search { flex: 1 1 280px; margin: 0; max-width: none; }
+.grade-pick select { font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px; }
+.result-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.result-list a { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.result-list a:hover { background: var(--surface); }
+.result-list .grp { font-size: 12.5px; color: var(--muted); }
+
+/* Skill Kit: list on the left, the basket on the right. */
+.kit-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; margin-top: 18px; }
+.kit-list-col .search { margin: 0 0 6px; max-width: none; }
+.kit-basket { position: sticky; top: 84px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.kit-basket h2 { font-size: 16px; margin: 0; }
+.basket-list { list-style: none; padding: 0; margin: 0; max-height: 40vh; overflow: auto; }
+.basket-list li { display: flex; justify-content: space-between; gap: 8px; align-items: center; font: 12.5px "IBM Plex Mono", monospace; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.basket-list button { font: inherit; font-size: 12px; color: var(--accent); background: none; border: 0; cursor: pointer; }
+.linkish { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; cursor: pointer; text-align: left; padding: 0; }
+.kit-basket .bulk { width: 100%; }
+@media (max-width: 900px) { .kit-layout { grid-template-columns: minmax(0, 1fr); } .kit-basket { position: static; } }
+
+/* Skill Kit filters: category chips, grade band and select-all. */
+.kit-filters { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 6px; }
+.kit-filters .chips { justify-content: flex-start; margin: 0; }
+.kit-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.kit-tools .note { margin: 0; }
+.kit-tools .linkish:disabled { opacity: .45; cursor: default; }
+
+/* Skill Advisor: goal cards first, then browse and the basket. */
+.wide { max-width: 1180px; }
+.plain-steps { margin: 12px 0 6px; }
+.advisor-goals { margin-top: 22px; }
+.goal-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
+.goal-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.goal-card h3 { font-size: 15px; margin: 0; }
+.goal-card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+.goal-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; gap: 8px; }
+.linkish.strong { color: var(--accent); font-weight: 600; }
+.advisor-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; margin-top: 28px; }
+.advisor-list h2 { font-size: 18px; margin: 0 0 10px; }
+.advisor-list .search { margin: 0 0 6px; max-width: none; }
+.add-to-list { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 14px 0 0; }
+@media (max-width: 900px) { .advisor-layout { grid-template-columns: minmax(0, 1fr); } }

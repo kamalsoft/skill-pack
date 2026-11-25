@@ -31,12 +31,6 @@ const GRADE_RANGES = [
   { grade: 'D', range: 'below 2.50', band: 'c' },
 ];
 
-const BANDS = [
-  { letters: 'A+ · A · A-', band: 'a', range: 'Score 4.00 to 5.00', text: 'Essential, core or strong: high value with a strong method.' },
-  { letters: 'B+ · B · B-', band: 'b', range: 'Score 3.10 to 3.99', text: 'Valuable for many projects, or vital for some.' },
-  { letters: 'C+ · C · D', band: 'c', range: 'Score below 3.10', text: 'Situational, narrow or early. Useful for specific cases.' },
-];
-
 /** Groups a letter grade into the three bands the chart shows. */
 function band(grade: string | null): 'A' | 'B' | 'C' | null {
   if (!grade) return null;
@@ -58,8 +52,8 @@ export default function Grades() {
           Every skill is scored 1 to 5 on five criteria. The weighted sum gives a score out of 5, and the score gives the grade.
         </p>
         <p className="note">
-          These are design grades: no skill has yet been run against a model with measured results. The reference project is a team
-          that builds and runs a production web application, with a front end, APIs, a database, third-party dependencies and CI.
+          The reference project is a team that builds and runs a production web application, with a front end, APIs, a database,
+          third-party dependencies and CI.
         </p>
 
         <section className="block" aria-labelledby="criteria">
@@ -81,7 +75,7 @@ export default function Grades() {
           <h2 id="calc">How the score is calculated</h2>
           <ol className="steps">
             <li><b>Score each criterion from 1 to 5.</b> 5 means the criterion is fully met, 3 means partly, 1 means not met.</li>
-            <li><b>Multiply each score by its weight.</b> Support strength counts 35%, importance 20%, severity 20%, usage 15% and presence 10%.</li>
+            <li><b>Multiply each score by its weight</b>, as in the table above.</li>
             <li><b>Add the five results.</b> The total is the score, out of 5, to two decimal places.</li>
             <li><b>Find the grade.</b> The score sets the grade band.</li>
           </ol>
@@ -122,19 +116,10 @@ export default function Grades() {
               ))}
             </tbody>
           </table>
-        </section>
-
-        <section className="block" aria-labelledby="bands">
-          <h2 id="bands">Grade bands</h2>
-          <div className="band-grid">
-            {BANDS.map((b) => (
-              <div key={b.letters} className={`band t-${b.band}`}>
-                <b>{b.letters}</b>
-                <span className="band-range">{b.range}</span>
-                <p>{b.text}</p>
-              </div>
-            ))}
-          </div>
+          <p className="note">
+            <b>A+ to A-</b>: essential, core or strong, with a strong method. <b>B+ to B-</b>: valuable for many projects, or vital for some.
+            <b> C+ to D</b>: situational, narrow or early.
+          </p>
         </section>
 
         <section className="block" aria-labelledby="landscape">
@@ -169,20 +154,6 @@ export default function Grades() {
           </div>
         </section>
 
-        <section className="block" aria-labelledby="counts">
-          <h2 id="counts">Grade counts</h2>
-          <div className="strip">
-            {BANDS.map((b) => (
-              <div key={b.band}>
-                <b>{skills.filter((s) => s.grade && band(s.grade) === band(b.letters.split(' ')[0])).length}</b>
-                <span>{b.letters}</span>
-              </div>
-            ))}
-          </div>
-          <p className="note">
-            The skill list with each grade is in the <Link href="/marketplace/">marketplace</Link>.
-          </p>
-        </section>
       </main>
       <SiteFooter />
     </>

@@ -28,7 +28,7 @@ export default async function SkillDetail({ params }: { params: Promise<{ id: st
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/marketplace/">Marketplace</Link>
         <span aria-hidden="true"> / </span>
-        <Link href={`/marketplace/?group=${skill.group}#browse`}>{groupName(skill)}</Link>
+        <Link href={`/marketplace/group/${skill.group}/`}>{groupName(skill)}</Link>
         <span aria-hidden="true"> / </span>
         <span>{skill.id}</span>
       </nav>
@@ -51,7 +51,7 @@ export default async function SkillDetail({ params }: { params: Promise<{ id: st
 
       <div className="wrap skill-actions">
         <a className="download" href={`${BASE}/downloads/${skill.id}.zip`} download={`${skill.id}.zip`}>
-          Download {skill.id}.zip
+          Get {skill.id}.zip
         </a>
         <p className="note">Unzip into <code>.github/skills/</code> in your project.</p>
         <nav className="jump" aria-label="On this page">
@@ -63,6 +63,10 @@ export default async function SkillDetail({ params }: { params: Promise<{ id: st
       {/* The existing visualization panel, which now also has a SKILL.md tab. */}
       <section id="visual" className="skill-section wrap">
         <ThemeFrame title={`${skill.goal} (${skill.id})`} src={`${BASE}/atlas.html?skill=${encodeURIComponent(skill.id)}&embed=1`} />
+        <p className="add-to-list">
+          <Link className="download" href={`/advisor/?add=${skill.id}#pick`}>Add to my skills</Link>
+          <span className="note">Opens the Skill Advisor with this skill already chosen.</span>
+        </p>
       </section>
 
       {files.length > 0 && (

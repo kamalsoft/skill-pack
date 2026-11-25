@@ -1,43 +1,33 @@
 import Link from 'next/link';
-import MarketplaceBrowser from '@/components/MarketplaceBrowser';
+import MarketSearch, { type MarketSkill } from '@/components/MarketSearch';
 import SiteFooter from '@/components/SiteFooter';
-import { groupCounts, skills } from '@/lib/skills';
+import { GROUPS, groupCounts, groupName, skills } from '@/lib/skills';
+
+const all: MarketSkill[] = skills.map((s) => ({ id: s.id, goal: s.goal, grade: s.grade, group: s.group, groupLabel: groupName(s) }));
 
 export default function Marketplace() {
   const counts = groupCounts();
-
   return (
     <>
+      <main className="page">
+        <p className="eyebrow">Marketplace · {skills.length} skills</p>
+        <h1>Find a skill</h1>
+        <p className="lede">Search every skill, or browse a group. To take skills into a project, collect them in the <Link href="/advisor/">Skill Advisor</Link>.</p>
 
-      <main className="market">
-        <section className="market-hero">
-          <p className="eyebrow">Marketplace · {skills.length} skills in the catalogue</p>
-          <h1>Every skill has a starting point. Find yours.</h1>
-          <p className="lede">Browse the skills by group and grade. Open a skill to see its steps, an example output and its folder.</p>
-        </section>
+        <MarketSearch skills={all} />
 
-        <nav className="subtabs" aria-label="Marketplace sections">
-          <a href="#browse">Skills</a>
-          <a href="#groups">Groups</a>
-        </nav>
-
-        <section id="groups" className="market-section" aria-labelledby="groups-title">
-          <h2 id="groups-title">Groups</h2>
+        <section className="block" aria-labelledby="browse">
+          <h2 id="browse">Browse by group</h2>
           <div className="group-tiles">
-            {counts.map((g) => (
-              <Link key={g.id} className="group-tile" href={`/marketplace/?group=${g.id}#browse`}>
-                <b>{g.count}</b>
+            {GROUPS.filter((g) => counts.some((c) => c.id === g.id)).map((g) => (
+              <Link key={g.id} className="group-tile" href={`/marketplace/group/${g.id}/`}>
+                <b>{counts.find((c) => c.id === g.id)?.count ?? 0}</b>
                 <span>{g.name}</span>
               </Link>
             ))}
           </div>
         </section>
-
-        <section className="market-section">
-          <MarketplaceBrowser skills={skills} />
-        </section>
       </main>
-
       <SiteFooter />
     </>
   );
