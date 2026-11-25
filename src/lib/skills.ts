@@ -40,7 +40,7 @@ export const GROUPS: { id: Group; name: string }[] = [
   { id: 'gates', name: 'Security gates' },
   { id: 'vulnerability', name: 'Vulnerability management' },
   { id: 'compliance', name: 'Compliance and audit' },
-  { id: 'ops', name: 'DevOps and IT operations' },
+  { id: 'ops', name: 'DevOps' },
   { id: 'web', name: 'Web platform' },
   { id: 'dotnet', name: 'C# and .NET' },
   { id: 'languages', name: 'Languages' },
