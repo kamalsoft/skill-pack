@@ -23,7 +23,7 @@ REGISTRY = ROOT / "scripts" / "registry.json"
 GRADE_DOC = ROOT / "docs" / "skill-grade.md"
 BAND_ORDER = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "D"]
 # Registry domains listed on the site, and the group each one (or each named skill) falls in.
-SOFTWARE_DOMAINS = {"software-engineering", "web-platform", "devops", "techops", "software-compliance", "languages",
+SOFTWARE_DOMAINS = {"software-engineering", "web-platform", "devops", "software-compliance", "languages",
                     "dotnet", "security-gates", "vulnerability", "compliance", "code-review", "security"}
 GROUP_BY_DOMAIN = {
     "software-engineering": "engineering",
