@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -18,9 +17,6 @@ export default async function SkillDetail({ params }: { params: Promise<{ id: st
   const skill = skills.find((s) => s.id === id);
   if (!skill) notFound();
 
-  // The skill's details, written at build time into public/skills/ by scripts/build-skill-index.py.
-  const detail = JSON.parse(readFileSync(join(DETAILS_DIR, `${skill.id}.json`), 'utf-8')) as { files: string[] };
-  const files = detail.files.filter((f) => f !== 'SKILL.md').sort();
   const band = GRADE_ORDER.includes(skill.grade ?? '') ? skill.grade : null;
 
   return (
@@ -57,7 +53,6 @@ export default async function SkillDetail({ params }: { params: Promise<{ id: st
         <p className="note">Unzip into <code>.github/skills/</code> in your project.</p>
         <nav className="jump" aria-label="On this page">
           <a href="#visual">Visualization</a>
-          {files.length > 0 && <a href="#files">Files</a>}
         </nav>
       </div>
 
@@ -70,16 +65,6 @@ export default async function SkillDetail({ params }: { params: Promise<{ id: st
         </p>
       </section>
 
-      {files.length > 0 && (
-        <section id="files" className="skill-section wrap">
-          <h2>Other files in this skill</h2>
-          <ul className="skill-files">
-            {files.map((f) => (
-              <li key={f}><code>{skill.id}/{f}</code></li>
-            ))}
-          </ul>
-        </section>
-      )}
       <SiteFooter />
     </>
   );

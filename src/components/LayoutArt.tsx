@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 
 const ITEM = 'var(--muted)';
 const LIT = 'var(--accent)';
-const GOOD = '#1f9d6b';
-const BAD = '#d6456a';
+const GOOD = 'var(--accent)';
+const BAD = 'var(--heading)';
 
 function Box({ x, y, w = 14, h = 9, fill = ITEM }: { x: number; y: number; w?: number; h?: number; fill?: string }) {
   return <rect x={x} y={y} width={w} height={h} rx={2} fill={fill} />;
@@ -73,7 +73,7 @@ const ART: Record<string, ReactNode> = {
       <line x1={37} y1={22} x2={53} y2={13} stroke={ITEM} strokeWidth={1.5} />
       <line x1={67} y1={13} x2={83} y2={22} stroke={ITEM} strokeWidth={1.5} />
       <line x1={37} y1={24} x2={53} y2={42} stroke={ITEM} strokeWidth={1.5} />
-      <path d="M90 29 C 100 50, 80 58, 67 48" fill="none" stroke="#e0702a" strokeWidth={2} />
+      <path d="M90 29 C 100 50, 80 58, 67 48" fill="none" stroke="#60a5fa" strokeWidth={2} />
     </>
   ),
   bins: (

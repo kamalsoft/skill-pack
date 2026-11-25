@@ -556,3 +556,19 @@ h1, h2, h3 { color: var(--heading); }
 .my-note { flex-basis: 100%; margin: 0; }
 .advisor-side { top: 150px; }
 @media (max-width: 900px) { .my-bar { top: 60px; } .my-chips { flex-basis: 100%; order: 3; } }
+
+/* Guide and How skills work: question cards and the example link under each diagram. */
+.guide-row { border-left: 4px solid var(--accent); background: var(--surface); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.guide-row h2 { font-size: 16px; margin: 0 0 8px; }
+.guide-picks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; }
+.guide-picks a { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); text-decoration: none; color: var(--ink); font-size: 13.5px; }
+.guide-picks a:hover { background: var(--chip); }
+.guide-picks .gr { font-weight: 700; color: var(--accent); }
+.see-in { color: var(--accent); font-weight: 600; text-decoration: none; }
+.see-in:hover { text-decoration: underline; }
+.see-in.none { color: var(--muted); font-weight: 400; }
+.guide-picks a, .guide-picks a .goal { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.see-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.see-label { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.see-list ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 3px; }
+.see-list .see-in { font: 12.5px "IBM Plex Mono", monospace; word-break: break-all; }
