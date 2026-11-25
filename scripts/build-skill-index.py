@@ -7,7 +7,7 @@ Only software-engineering skills are listed (see SOFTWARE_DOMAINS).
 
 Grades come from scripts/registry.json, a snapshot of skills/registry.json in the
 vscode-rlm source (commit recorded in scripts/GRADING.md). The five criteria scores come from
-docs/skill-grade.md where a skill is listed there. The archived atlas reads docs/skills-index.js, which is no longer rebuilt.
+docs/skill-grade.md where a skill is listed there. The archived atlas reads docs/skills-index.js, rebuilt here from the same skills.
 """
 import json
 import re
@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SUMMARY = ROOT / "src" / "data" / "skills.json"
+OUT = ROOT / "docs" / "skills-index.js"  # read by the archived atlas page
 DETAILS = ROOT / "public" / "skills"
 ANIMATIONS = ROOT / "scripts" / "animations"
 REGISTRY = ROOT / "scripts" / "registry.json"
@@ -23,7 +24,7 @@ GRADE_DOC = ROOT / "docs" / "skill-grade.md"
 BAND_ORDER = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "D"]
 # Registry domains listed on the site, and the group each one (or each named skill) falls in.
 SOFTWARE_DOMAINS = {"software-engineering", "web-platform", "devops", "techops", "software-compliance", "languages",
-                    "dotnet", "security-gates", "vulnerability", "compliance", "code-review"}
+                    "dotnet", "security-gates", "vulnerability", "compliance", "code-review", "security"}
 GROUP_BY_DOMAIN = {
     "software-engineering": "engineering",
     "web-platform": "web",
@@ -36,6 +37,7 @@ GROUP_BY_DOMAIN = {
     "vulnerability": "vulnerability",
     "compliance": "compliance",
     "code-review": "review",
+    "security": "security",
 }
 SECURITY_SKILLS = {"rlm-security-audit", "threat-model", "rlm-privacy-review", "rlm-llm-app-review", "web-client-security"}
 
@@ -223,6 +225,7 @@ def main():
         }
         for s in skills
     ]
+    OUT.write_text("window.SKILL_INDEX = " + json.dumps({"skills": skills}, indent=1, ensure_ascii=False) + ";\n", encoding="utf-8")
     SUMMARY.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY.write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     # One details file per skill, served from public/skills/ next to its SKILL.md and zip.

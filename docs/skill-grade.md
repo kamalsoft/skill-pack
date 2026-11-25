@@ -81,6 +81,159 @@ Distribution: A+ 3, A 5, A- 3, B+ 7, B 8, B- 0, C+ 5, C 2, D 0.
 | 31 | `compliance-control-check` | Compliance | 3 | 3 | 4 | 1 | 2 | 2.80 | **C+** |
 | 32 | `release-notes` | Engineering review | 3 | 2 | 2 | 3 | 4 | 2.70 | **C** |
 | 33 | `web-built-in-ai` | Web platform | 4 | 2 | 3 | 1 | 1 | 2.65 | **C** |
+| 34 | `rlm-python-review` | Language review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 35 | `rlm-typescript-review` | Language review | 4 | 4 | 4 | 4 | 3 | 3.90 | **B+** |
+| 36 | `rlm-go-review` | Language review | 4 | 3 | 4 | 3 | 5 | 3.75 | **B+** |
+| 37 | `rlm-csharp-review` | C# review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 38 | `rlm-dotnet-review` | NET project review | 4 | 3 | 5 | 3 | 4 | 3.85 | **B+** |
+| 39 | `rlm-aspnet-review` | ASP.NET review | 4 | 3 | 4 | 4 | 4 | 3.80 | **B+** |
+| 40 | `rlm-web-app-review` | Web app review | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 41 | `rlm-security-gate` | Security gate | 5 | 4 | 4 | 2 | 3 | 3.95 | **B+** |
+| 42 | `rlm-code-quality-review` | Code quality review | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 43 | `rlm-requirements-check` | Requirements and flaws | 4 | 4 | 3 | 3 | 5 | 3.75 | **B+** |
+| 44 | `rlm-audit-compliance` | Audit and compliance | 4 | 4 | 4 | 2 | 4 | 3.70 | **B+** |
+| 45 | `rlm-vulnerability-check` | Vulnerability check | 5 | 4 | 4 | 3 | 4 | 4.20 | **A-** |
+| 46 | `rlm-dependabot-triage` | Dependabot triage | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 47 | `rlm-nucleus-triage` | NucleusSec triage | 4 | 3 | 4 | 3 | 4 | 3.65 | **B** |
+| 48 | `rlm-kenna-check` | Kenna Security check | 4 | 4 | 4 | 2 | 3 | 3.60 | **B** |
+| 49 | `rlm-api-design-review` | API design review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 50 | `rlm-error-handling-review` | Error handling review | 4 | 3 | 4 | 4 | 4 | 3.80 | **B+** |
+| 51 | `rlm-concurrency-review` | Concurrency review | 5 | 4 | 4 | 2 | 3 | 3.95 | **B+** |
+| 52 | `rlm-pull-request-review` | Pull request review | 4 | 4 | 4 | 4 | 3 | 3.90 | **B+** |
+| 53 | `rlm-test-plan-review` | Test plan review | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
+| 54 | `rlm-change-risk-review` | Change risk review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 55 | `rlm-authz-review` | Authorization review | 5 | 5 | 4 | 3 | 4 | 4.40 | **A** |
+| 56 | `rlm-secrets-review` | Secrets handling review | 5 | 4 | 4 | 2 | 4 | 4.05 | **A-** |
+| 57 | `rlm-crypto-review` | Cryptography review | 4 | 4 | 5 | 2 | 3 | 3.80 | **B+** |
+| 58 | `rlm-pipeline-gate` | Pipeline gate | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 59 | `rlm-release-gate` | Release gate | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 60 | `rlm-container-gate` | Container image gate | 4 | 3 | 4 | 3 | 4 | 3.65 | **B** |
+| 61 | `rlm-sbom-review` | SBOM review | 4 | 3 | 4 | 4 | 3 | 3.70 | **B+** |
+| 62 | `rlm-cve-prioritisation` | CVE prioritisation | 5 | 4 | 4 | 3 | 4 | 4.20 | **A-** |
+| 63 | `rlm-container-image-findings` | Container image findings | 4 | 4 | 4 | 2 | 3 | 3.60 | **B** |
+| 64 | `rlm-soc2-evidence` | SOC 2 evidence | 4 | 4 | 4 | 2 | 4 | 3.70 | **B+** |
+| 65 | `rlm-gdpr-data-map` | GDPR data map | 4 | 4 | 4 | 2 | 3 | 3.60 | **B** |
+| 66 | `rlm-change-management-check` | Change management check | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
+| 67 | `rlm-kubernetes-review` | Kubernetes review | 5 | 4 | 4 | 3 | 3 | 4.10 | **A-** |
+| 68 | `rlm-terraform-review` | Terraform review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 69 | `rlm-container-security-review` | Container security review | 4 | 4 | 5 | 2 | 3 | 3.80 | **B+** |
+| 70 | `rlm-graphql-review` | GraphQL review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 71 | `rlm-spa-performance-review` | Single page app performance review | 4 | 3 | 4 | 3 | 4 | 3.65 | **B** |
+| 72 | `rlm-websocket-review` | WebSocket review | 4 | 3 | 4 | 3 | 3 | 3.55 | **B** |
+| 73 | `rlm-entity-framework-review` | Entity Framework review | 4 | 4 | 5 | 3 | 3 | 3.95 | **B+** |
+| 74 | `rlm-blazor-review` | Blazor review | 4 | 3 | 4 | 3 | 3 | 3.55 | **B** |
+| 75 | `rlm-background-worker-review` | Background worker review | 4 | 4 | 4 | 2 | 3 | 3.60 | **B** |
+| 76 | `rlm-java-review` | Java review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 77 | `rlm-rust-review` | Rust review | 4 | 4 | 5 | 3 | 3 | 3.95 | **B+** |
+| 78 | `rlm-ruby-review` | Ruby review | 4 | 3 | 3 | 3 | 4 | 3.45 | **B** |
+| 80 | `rlm-dependency-injection-review` | Dependency injection review | 4 | 3 | 4 | 3 | 4 | 3.65 | **B** |
+| 81 | `rlm-naming-review` | Naming review | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 82 | `rlm-function-size-review` | Function size review | 4 | 4 | 4 | 4 | 4 | 4.00 | **A-** |
+| 83 | `rlm-comment-quality-review` | Comment quality review | 3 | 4 | 3 | 4 | 4 | 3.45 | **B** |
+| 84 | `rlm-dead-code-review` | Dead code review | 3 | 3 | 3 | 4 | 4 | 3.25 | **B-** |
+| 85 | `rlm-duplication-review` | Duplication review | 4 | 3 | 4 | 4 | 4 | 3.80 | **B+** |
+| 86 | `rlm-public-api-review` | Public API review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 87 | `rlm-feature-flag-review` | Feature flag review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 88 | `rlm-configuration-review` | Configuration review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 89 | `rlm-documentation-accuracy-review` | Documentation accuracy review | 3 | 4 | 3 | 4 | 4 | 3.45 | **B** |
+| 90 | `rlm-acceptance-criteria-check` | Acceptance criteria check | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 91 | `rlm-user-story-review` | User story review | 3 | 4 | 3 | 4 | 4 | 3.45 | **B** |
+| 92 | `rlm-traceability-review` | Traceability review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 93 | `rlm-edge-case-review` | Edge case review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 94 | `rlm-logging-in-code-review` | Logging in code review | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 95 | `rlm-migration-code-review` | Code migration review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 96 | `rlm-authentication-review` | Authentication review | 5 | 5 | 4 | 3 | 4 | 4.40 | **A** |
+| 97 | `rlm-input-validation-review` | Input validation review | 5 | 4 | 4 | 2 | 4 | 4.05 | **A-** |
+| 98 | `rlm-output-encoding-review` | Output encoding review | 5 | 4 | 4 | 3 | 4 | 4.20 | **A-** |
+| 99 | `rlm-session-management-review` | Session management review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 100 | `rlm-password-storage-review` | Password storage review | 5 | 4 | 4 | 2 | 4 | 4.05 | **A-** |
+| 101 | `rlm-jwt-review` | JWT review | 5 | 4 | 4 | 3 | 3 | 4.10 | **A-** |
+| 102 | `rlm-oauth-review` | OAuth review | 5 | 4 | 4 | 3 | 3 | 4.10 | **A-** |
+| 103 | `rlm-csrf-review` | CSRF review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 104 | `rlm-ssrf-review` | SSRF review | 5 | 4 | 4 | 3 | 3 | 4.10 | **A-** |
+| 105 | `rlm-deserialization-review` | Deserialisation review | 5 | 4 | 4 | 2 | 3 | 3.95 | **B+** |
+| 106 | `rlm-file-upload-review` | File upload review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 107 | `rlm-path-traversal-review` | Path traversal review | 5 | 4 | 4 | 3 | 4 | 4.20 | **A-** |
+| 108 | `rlm-api-security-review` | API security review | 5 | 4 | 4 | 3 | 4 | 4.20 | **A-** |
+| 109 | `rlm-injection-review` | Injection review | 5 | 4 | 4 | 3 | 4 | 4.20 | **A-** |
+| 110 | `rlm-mfa-review` | Multi-factor authentication review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 111 | `rlm-gate-sast` | Static analysis gate | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 112 | `rlm-gate-dast` | Dynamic testing gate | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 113 | `rlm-gate-secret-scan` | Secret scanning gate | 5 | 4 | 4 | 2 | 4 | 4.05 | **A-** |
+| 114 | `rlm-gate-dependency` | Dependency gate | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 115 | `rlm-gate-licence` | Licence gate | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
+| 116 | `rlm-gate-iac-scan` | Infrastructure as code scan gate | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 117 | `rlm-gate-sbom` | SBOM gate | 4 | 3 | 4 | 4 | 3 | 3.70 | **B+** |
+| 118 | `rlm-gate-signed-commits` | Signed commits gate | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
+| 119 | `rlm-gate-branch-protection` | Branch protection gate | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 120 | `rlm-gate-code-owners` | Code owners gate | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 121 | `rlm-gate-coverage` | Test coverage gate | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 122 | `rlm-gate-policy-as-code` | Policy as code gate | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 123 | `rlm-gate-container-scan` | Container scan gate | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 124 | `rlm-gate-deployment-approval` | Deployment approval gate | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 125 | `rlm-gate-exceptions` | Security exception gate | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 126 | `rlm-gate-sla` | Security finding SLA gate | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 127 | `rlm-vulnerability-sla` | Vulnerability remediation SLA | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 128 | `rlm-patch-prioritisation` | Patch prioritisation | 5 | 4 | 4 | 3 | 4 | 4.20 | **A-** |
+| 129 | `rlm-zero-day-response` | Zero-day response | 5 | 4 | 4 | 3 | 3 | 4.10 | **A-** |
+| 130 | `rlm-exploit-intelligence-review` | Exploit intelligence review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 131 | `rlm-vulnerability-disclosure` | Vulnerability disclosure process | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
+| 132 | `rlm-scanner-tuning` | Scanner tuning review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 133 | `rlm-false-positive-review` | False positive review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 134 | `rlm-asset-exposure-review` | Asset exposure review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 135 | `rlm-vulnerability-metrics` | Vulnerability metrics report | 3 | 4 | 3 | 4 | 4 | 3.45 | **B** |
+| 136 | `rlm-remediation-plan` | Remediation plan | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 137 | `rlm-risk-acceptance-review` | Risk acceptance review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 138 | `rlm-runtime-vulnerability-review` | Runtime vulnerability review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 139 | `rlm-third-party-vulnerability-review` | Third-party vulnerability review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 140 | `rlm-compliance-iso27001-evidence` | ISO 27001 evidence review | 4 | 4 | 4 | 2 | 4 | 3.70 | **B+** |
+| 141 | `rlm-compliance-pci-dss-code-check` | PCI DSS code check | 4 | 4 | 4 | 2 | 3 | 3.60 | **B** |
+| 142 | `rlm-compliance-hipaa-safeguards` | HIPAA safeguards check | 4 | 4 | 4 | 2 | 3 | 3.60 | **B** |
+| 143 | `rlm-access-recertification` | Access recertification | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 144 | `rlm-segregation-of-duties` | Segregation of duties check | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 145 | `rlm-audit-log-review` | Audit log review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 146 | `rlm-retention-policy-check` | Retention policy check | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 147 | `rlm-data-subject-request-check` | Data subject request check | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 148 | `rlm-privacy-impact-assessment` | Privacy impact assessment | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 149 | `rlm-policy-exception-register` | Policy exception register | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 150 | `rlm-control-testing-plan` | Control testing plan | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 151 | `rlm-audit-finding-tracker` | Audit finding tracker | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 152 | `rlm-licence-compliance-report` | Licence compliance report | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
+| 153 | `rlm-cors-review` | CORS review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 154 | `rlm-csp-review` | Content security policy review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 155 | `rlm-service-worker-review` | Service worker review | 4 | 3 | 4 | 3 | 3 | 3.55 | **B** |
+| 156 | `rlm-cache-header-review` | Cache header review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 157 | `rlm-form-validation-review` | Form validation review | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 158 | `rlm-internationalisation-review` | Internationalisation review | 3 | 4 | 3 | 4 | 4 | 3.45 | **B** |
+| 159 | `rlm-technical-seo-review` | Technical SEO review | 3 | 4 | 3 | 4 | 4 | 3.45 | **B** |
+| 160 | `rlm-dotnet-logging-review` | NET logging review | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 161 | `rlm-dotnet-configuration-review` | NET configuration review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 162 | `rlm-minimal-api-review` | Minimal API review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 163 | `rlm-grpc-review` | gRPC review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 164 | `rlm-signalr-review` | SignalR review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 165 | `rlm-identity-review` | ASP.NET Identity review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 166 | `rlm-dotnet-testing-review` | NET testing review | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 167 | `rlm-xunit-review` | xUnit review | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 168 | `rlm-async-streams-review` | Async streams review | 4 | 4 | 3 | 4 | 3 | 3.70 | **B+** |
+| 169 | `rlm-linq-performance-review` | LINQ performance review | 3 | 4 | 3 | 4 | 4 | 3.45 | **B** |
+| 170 | `rlm-dotnet-dependency-injection-review` | NET dependency injection review | 4 | 3 | 5 | 3 | 4 | 3.85 | **B+** |
+| 171 | `rlm-httpclient-review` | HttpClient review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 172 | `rlm-middleware-review` | ASP.NET middleware review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 173 | `rlm-dotnet-security-analyser-review` | NET security analyser review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 174 | `rlm-kotlin-review` | Kotlin review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 175 | `rlm-swift-review` | Swift review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 176 | `rlm-php-review` | PHP review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 177 | `rlm-cpp-review` | C++ review | 4 | 4 | 5 | 3 | 3 | 3.95 | **B+** |
+| 178 | `rlm-c-review` | C review | 4 | 4 | 5 | 3 | 3 | 3.95 | **B+** |
+| 179 | `rlm-scala-review` | Scala review | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
+| 180 | `rlm-elixir-review` | Elixir review | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
+| 181 | `rlm-haskell-review` | Haskell review | 4 | 4 | 3 | 3 | 4 | 3.65 | **B** |
+| 182 | `rlm-perl-review` | Perl review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
+| 183 | `rlm-r-review` | R review | 3 | 4 | 3 | 4 | 4 | 3.45 | **B** |
+| 184 | `rlm-dart-review` | Dart review | 4 | 4 | 3 | 4 | 4 | 3.80 | **B+** |
+| 185 | `rlm-shell-script-review` | Shell script review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 186 | `rlm-sql-review` | SQL review | 4 | 4 | 4 | 3 | 4 | 3.85 | **B+** |
+| 187 | `rlm-lua-review` | Lua review | 4 | 4 | 4 | 3 | 3 | 3.75 | **B+** |
 
 ## Reasoning per skill
 

@@ -1,17 +1,7 @@
 import Link from 'next/link';
 import MarketplaceBrowser from '@/components/MarketplaceBrowser';
 import SiteFooter from '@/components/SiteFooter';
-import { GROUPS, groupCounts, skills, staffPicks, type Skill } from '@/lib/skills';
-
-function PickCard({ s }: { s: Skill }) {
-  return (
-    <Link href={`/marketplace/${s.id}/`} className="m-card pick">
-      <span className="gchip" aria-label={`Grade ${s.grade ?? 'not graded'}`}>{s.grade ?? '—'}</span>
-      <span className="m-title">{s.goal}</span>
-      <span className="m-id">{s.id}</span>
-    </Link>
-  );
-}
+import { groupCounts, skills } from '@/lib/skills';
 
 export default function Marketplace() {
   const counts = groupCounts();
@@ -21,7 +11,7 @@ export default function Marketplace() {
 
       <main className="market">
         <section className="market-hero">
-          <p className="eyebrow">Marketplace · {skills.length} skills</p>
+          <p className="eyebrow">Marketplace · {skills.length} skills in the catalogue</p>
           <h1>Every skill has a starting point. Find yours.</h1>
           <p className="lede">Browse the skills by group and grade. Open a skill to see its steps, an example output and its folder.</p>
         </section>
@@ -42,21 +32,6 @@ export default function Marketplace() {
               </Link>
             ))}
           </div>
-        </section>
-
-        <section id="picks" className="market-section" aria-labelledby="picks-title">
-          <h2 id="picks-title">Staff picks</h2>
-          <p className="section-note">The highest-graded skills in each group.</p>
-          {GROUPS.map((g) => (
-            <div key={g.id} className="pick-row">
-              <h3>{g.name}</h3>
-              <div className="pick-grid">
-                {staffPicks(g.id).map((s) => (
-                  <PickCard key={s.id} s={s} />
-                ))}
-              </div>
-            </div>
-          ))}
         </section>
 
         <section className="market-section">
