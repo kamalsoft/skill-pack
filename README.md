@@ -22,7 +22,7 @@ The extension makes no model calls and needs no API key. It writes skill files i
 
 Links in this guide point to the documentation in the `docs/` folder:
 
-- Visual guide, with a 3D view of each skill and install steps: [kamalsoft.github.io/skillpack](https://kamalsoft.github.io/skillpack/).
+- Visual guide, with a 3D view of each skill and install steps: [skillpack.kamalesh.dev](https://skillpack.kamalesh.dev/).
 - Skill-by-skill reference, with examples and pros and cons: [docs/SKILLS.md](docs/SKILLS.md)
 - Full installation and troubleshooting guide: [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md)
 - Package repository: [github.com/kamalsoft/skill-pack](https://github.com/kamalsoft/skill-pack).
@@ -42,7 +42,7 @@ Version 2.1.0 · License MIT ([LICENSE.MD](LICENSE.MD))
 
 Installing is two steps: install the extension once, then install the skills into each project that uses them.
 
-![Download the .vsix from kamalsoft.github.io/skillpack, install it with Install from VSIX…, then run RLM: Install Agent Skills and keep the defaults. The extension installs the 14 default skills in .github/skills/ and reports 23 files written.](docs/install.gif)
+![Download the .vsix from skillpack.kamalesh.dev, install it with Install from VSIX…, then run RLM: Install Agent Skills and keep the defaults. The extension installs the 14 default skills in .github/skills/ and reports 23 files written.](docs/install.gif)
 
 ### Step 1: Install the extension
 
